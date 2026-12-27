@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * - Privacy: Wayfinder, the home apps and the games keep their package and name; any other app is kept as "another app"
  *   (no package, no name), only counted.
  * - Every word of a line, of the card's summary and of the report is in ScreenLog.kt (English, not translated); this file
- *   holds no UI text (PotExtractor leaves it out). Its own preferences file [FILE], runtime state: never in a backup.
+ *   holds no UI text. Its own preferences file [FILE], runtime state: never in a backup.
  */
 internal object MemLog {
     private const val TAG = "ThorMemLog"

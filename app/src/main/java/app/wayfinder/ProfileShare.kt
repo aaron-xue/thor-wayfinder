@@ -26,7 +26,7 @@ import org.json.JSONObject
  * validates every token) + a face layout. Size-capped; unknown fields ignored.
  */
 object ProfileShare {
-    // 1.5.1 (D#128): what a file that can't be read says, each on a line of its own (the template reads texts by line, and
+    // 1.5.1 (D#128): what a file that can't be read says, each on a line of its own (a translation is one text per line, and
     // a line that reads JSON is skipped)
     private const val NOT_A_FILE = "That isn't a Wayfinder controls file."
     private const val NEWER = "This file was made by a newer Wayfinder: update Wayfinder first."

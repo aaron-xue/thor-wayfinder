@@ -702,7 +702,7 @@ private fun setWord(): String? = AppSettings.colourSet().takeIf { it.id != app.w
 
 /** Build 18 (B11, MORE-10): the Hub's More card — More's rows by their registry titles, lower case after the first
  *  ("Sound · stick lights · appearance · features · help"); a part turned off has no word (no Stick lights: hints instead).
- *  1.5.1 (D#128): the two summaries written out whole, so each is one entry in the template (a translation says it its own
+ *  1.5.1 (D#128): the two summaries written out whole, so each is one entry (a translation says it its own
  *  way); HubPanelPageTest keeps their words the rows' registry titles. */
 internal fun moreSummary(lights: Boolean = Features.lights): String =
     if (lights) "Sound · stick lights · appearance · features · help" else "Sound · appearance · hints · features · help"
@@ -1902,7 +1902,7 @@ private fun BackupSection(myDisplayId: Int) {
     }
     GlassListRow("Send a backup…", value = "Drive, mail, another app", icon = Icons.Rounded.Share) {
         val (name, bytes) = Backup.make(ctx) ?: run { Overlays.pill(BACKUP_TOO_BIG, CueOrigin.Window(myDisplayId)); return@GlassListRow }
-        val title = "Send the backup"         // 1.5.1 (D#128): its own line, so the template has it (ProfileShare.send looks it up)
+        val title = "Send the backup"         // 1.5.1 (D#128): its own line, so a translation has it (ProfileShare.send looks it up)
         if (!ProfileShare.send(ctx, name, bytes, title)) Overlays.pill("Couldn't open the share menu", CueOrigin.Window(myDisplayId))
     }
     GlassListRow("Restore from a file…", value = "you'll see what it contains first", icon = Icons.Rounded.Restore, id = "restore",

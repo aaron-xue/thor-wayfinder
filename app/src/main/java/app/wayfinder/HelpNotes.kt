@@ -2,8 +2,8 @@ package app.wayfinder
 
 /*
  * 1.5-beta3 step H0: the help registry's notes for developers (why a card or a page opens no sheet, which entry may be long
- * or say no default, the digits a text may type). Kept apart from HelpText.kt: these words are never on screen, so the
- * translation template leaves this file out (PotExtractor, as L10n.kt). HelpText reads them ([HelpText.noSheet] …).
+ * or say no default, the digits a text may type). Kept apart from HelpText.kt: these words are never on screen, so
+ * translation leaves this file out (as L10n.kt). HelpText reads them ([HelpText.noSheet] …).
  */
 internal object HelpNotes {
     /** Ids that open nothing, each with its reason (NONE, HIDDEN, LATER). */

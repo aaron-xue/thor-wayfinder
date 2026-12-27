@@ -309,7 +309,7 @@ internal fun GameControls(myDisplayId: Int, pkg: String, onBack: () -> Unit, inG
     }, onSend = {
         sharingKey = null
         val f = ProfileShare.export(ctx, sk)
-        val title = "Send these controls"     // 1.5.1 (D#128): its own line, so the template has it (ProfileShare.send looks it up)
+        val title = "Send these controls"     // 1.5.1 (D#128): its own line, so a translation has it (ProfileShare.send looks it up)
         if (f == null || !ProfileShare.send(ctx, f.first, f.second, title)) Overlays.pill("Couldn't open the share menu", CueOrigin.Window(myDisplayId))
     }) { sharingKey = null } }
     // critique m4: once the user acts on the tab shown (an edit, a popup, a pill), it is the one wanted — a controller

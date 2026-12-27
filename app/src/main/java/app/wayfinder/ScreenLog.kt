@@ -20,8 +20,8 @@ import java.util.TimeZone
  *
  * - Events only, never polled; never what is on the screens, never a touch's place. An app's package only in an app rule's
  *   line (the user copies the report himself).
- * - English, never translated: every word of a line and of the report lives in THIS file (PotExtractor leaves it out, as
- *   L10n.kt); call sites pass a [Why] or an id, never a sentence (ScreenLogRulesTest scans for one).
+ * - English, never translated: every word of a line and of the report lives in THIS file, outside the string resources;
+ *   call sites pass a [Why] or an id, never a sentence (ScreenLogRulesTest scans for one).
  * - Its own preferences file [FILE], runtime state: never in a backup ([Backup.FILES]), the last [ScreenLogRules.MAX_LINES].
  * - Cheap on every thread: a line is added under a lock in memory, written to disk later on [worker] (one write for a burst).
  */
@@ -321,7 +321,7 @@ object ScreenLog {
 }
 
 /** 1.5.1 (ram-g): why the Gentler memory killer stopped ([MemGuard]), for its Screen log lines: English, in this file like
- *  every word of the log (PotExtractor leaves it out). */
+ *  every word of the log. */
 internal object MemGuardWhy {
     const val NO_ANSWER = "no answer"
     const val MOUNTINFO = "mountinfo unreadable"

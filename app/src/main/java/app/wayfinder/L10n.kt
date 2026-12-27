@@ -1,7 +1,7 @@
 package app.wayfinder
 
 /*
- * 1.5-beta3 step K (F28, GitHub D#128): the app in other languages. Pure Kotlin (L10nTest).
+ * 1.5-beta3 step K (F28, GitHub D#128): the app in other languages. Pure Kotlin.
  *
  * The English texts stay where they are in the code: a text is translated when it is SHOWN, at the few places every text
  * passes through (ui.Text / ui.Icon, ui.GlyphText, ui.measureMarked, Overlays' cues, the notifications), keyed by the English
@@ -16,7 +16,7 @@ package app.wayfinder
  * - A list made with " · " (or a path made with " › ") that matches no entry is translated piece by piece (a list, not a
  *   sentence).
  * - Button names and "Wayfinder" are never translated ([L10n.KEPT]); a translation must keep them ([PoCheck]).
- * - Bad entries are dropped before use ([PoCheck]: placeholders, links, control and bidi characters, scripts): a bad file
+ * - Bad entries are dropped before use ([PoCheck]: placeholders, links, control and bidi characters, scripts): a bad entry
  *   can't break the app, it shows English where it is wrong.
  */
 
@@ -87,7 +87,7 @@ object PluralRules {
         }
     }
 
-    /** The msgstr[n] to use for [n] in [lang] ([forms]' position of its category). */
+    /** The form to use for [n] in [lang] ([forms]' position of its category). */
     fun index(lang: String, n: Long): Int = forms(lang).indexOf(category(lang, n)).coerceAtLeast(0)
 
     private fun base(lang: String) = lang.replace('_', '-').substringBefore('-').lowercase()
@@ -117,11 +117,11 @@ object PoCheck {
     fun bidi(c: Char) = c in '\u202A'..'\u202E' || c in '\u2066'..'\u2069'
     fun control(c: Char) = (c < ' ' && c != '\n' && c != '\t') || c in '\u007F'..'\u009F'
 
-    /** Every problem of [e] translated into [lang]; [known] = the template's msgids (null: not checked). */
+    /** Every problem of [e] translated into [lang]; [known] = the English keys it must match (null: not checked). */
     fun check(lang: String, e: PoEntry, known: Set<String>? = null): List<Finding> {
         val out = ArrayList<Finding>()
         val id = e.id
-        if (known != null && id !in known) out += Finding(id, "not in the template (the English changed or went)", warning = true)
+        if (known != null && id !in known) out += Finding(id, "not in the key list (the English changed or went)", warning = true)
         if (L10n.isKept(id)) out += Finding(id, "a name that is never translated")
         // 1.5.1 (D#128): a lower-case word the app shows alone or in a list ("full", "low": [L10n.WORDS]) is a text
         if (isIdentifier(id) && id !in L10n.WORDS) out += Finding(id, "an identifier, not a text")
@@ -222,10 +222,10 @@ object PoCheck {
         return w
     }
 
-    /** Not a text (SourceScan.isIdentifier's rule): no space, lower case / digits / _ only, or a route or key shape. */
+    /** Not a text: no space, lower case / digits / _ only, or a route or key shape. */
     fun isIdentifier(s: String): Boolean = ' ' !in s && (Regex("^[a-z0-9_]+$").matches(s) || s.any { it in ":./#@*<>" })
 
-    /** The entries of [entries] fit to use: translated, no error, and in the template when [known] is given (an entry whose
+    /** The entries of [entries] fit to use: translated, no error, and in the key list when [known] is given (an entry whose
      *  English changed or went is reported and left out). */
     fun accepted(lang: String, entries: List<PoEntry>, known: Set<String>? = null): List<PoEntry> =
         entries.filter { e -> e.translated && (known == null || e.id in known) && check(lang, e, known).none { !it.warning } }
@@ -319,13 +319,13 @@ class Catalogue(val lang: String, entries: List<PoEntry>) {
         return r
     }
 
-    /** [text] in [context] (a msgctxt entry first); 1.5-beta4 (D#128 P4): [L10n.NAME] keeps a name as printed, any other text
+    /** [text] in [context] (a context entry first); 1.5-beta4 (D#128 P4): [L10n.NAME] keeps a name as printed, any other text
      *  is looked up as usual. */
     fun inContext(context: String, text: String): String =
         if (context == L10n.NAME) (if (L10n.isName(text)) text else translate(text))
         else inContext[context + '\u0004' + text] ?: translate(text)
 
-    /** [one] / [other] chosen by [n] (an entry with msgid_plural), or English's choice. */
+    /** [one] / [other] chosen by [n] (a plural entry), or English's choice. */
     fun plural(n: Long, one: String, other: String): String {
         val forms = plurals[one] ?: return translate(if (n == 1L) one else other)
         return (forms.getOrNull(PluralRules.index(lang, n)) ?: forms.last()).replace("{1}", n.toString())
@@ -503,7 +503,7 @@ object L10n {
         "Vol −", "Vol +", "Prev", "Play", "Next", "Stop", "Web ◀", "Web ▶",
     ) + (1..12).map { "F$it" } + (0..9).map { "Num $it" }
     /** The sense a drawing path gives a name ([t] with a context, ui.NameText): a name in [NAMES] stays as printed, any other
-     *  text is looked up as usual. Not a translator's context (no msgctxt entry: never in [CONTEXTS]). */
+     *  text is looked up as usual. Not a translator's context (never in [CONTEXTS]). */
     const val NAME = "name"
     private val NAME_JOIN = Regex(" ?\\+ ?| › ")
     /** [s] is a name as printed ([NAMES]) or names joined ([isNameCombo]). */
@@ -516,16 +516,16 @@ object L10n {
         return parts.size > 1 && parts.all { p -> p in NAMES || isKept(p) || (p.length == 1 && !p[0].isWhitespace()) }
     }
 
-    /** 1.5-beta4 (D#128 P4): a context the template doesn't give (PotExtractor writes one msgctxt entry per word). */
+    /** 1.5-beta4 (D#128 P4): a context a plain entry doesn't give (one context entry per word). */
     const val STEADINESS = "gyro steadiness"
     /**
      * 1.5-beta4 (D#128 P4): the words with two meanings, by the context their drawing path gives ([t] with a context,
-     * ui.WordSense): "Light" is the light theme, and in [STEADINESS] the gyro's light steadiness. Each is one msgctxt entry in
-     * the template (with [CONTEXT_NOTES]' note); a word not given its context is its plain entry. Keep it short: a name
+     * ui.WordSense): "Light" is the light theme, and in [STEADINESS] the gyro's light steadiness. Each is one context entry
+     * (with [CONTEXT_NOTES]' note); a word not given its context is its plain entry. Keep it short: a name
      * is never here ([NAMES]).
      */
     val CONTEXTS: Map<String, Set<String>> = mapOf(STEADINESS to setOf("Light"))
-    /** What each context means, for the translator (the template's note). */
+    /** What each context means, for the translator. */
     val CONTEXT_NOTES: Map<String, String> = mapOf(STEADINESS to "the gyro's steadiness: Off, Light, Strong, Most (not the light theme)")
 
     val language: String get() = cat?.lang ?: ENGLISH
@@ -546,24 +546,23 @@ object L10n {
 
     /**
      * 1.5.1 (D#128): the lower-case words the app shows alone, as a value or as a list's piece ("100 % · full", "battery
-     * low", "Effect: breathing" is found by its capital instead): each has its own entry in the template (PotExtractor,
-     * with [WORDS_NOTE]), because its capitalised entry means something else ("Low", a level) or there is none
-     * ("Full" alone is no text). A translation is never lowered by the app: the word a list shows in lower case is
-     * translated as it reads there. Keep it to words the app really shows (LangPotTest.assembledTextsReachTheTemplate).
+     * low", "Effect: breathing" is found by its capital instead): each has its own entry (with [WORDS_NOTE]), because its
+     * capitalised entry means something else ("Low", a level) or there is none ("Full" alone is no text). A translation is
+     * never lowered by the app: the word a list shows in lower case is translated as it reads there. Keep it to words the
+     * app really shows.
      */
     val WORDS: Set<String> = setOf("full", "charging", "resting", "empty", "low", "half", "good", "docked", "twice", "inverted",
         "double-tap", "triple-tap", "free", "idle", "none")
-    /** What the template says of a [WORDS] entry. */
+    /** A translator's note for a [WORDS] entry. */
     const val WORDS_NOTE = "a lower-case word the app puts into a longer text or a list (“100 % · full”); translate it as it reads there"
     /**
      * 1.5.1 (phase B): the units the quick panel draws alone beside a number, as their own text ("58" then "FPS", "212" then
-     * "GB"): an acronym is never a text to the template's extractor, so each has its entry here (PotExtractor, with
-     * [UNITS_NOTE]). French writes "Go" for "GB". Symbols without letters ("%", "°") and "W" need none. Phase B review: a
-     * value with its unit ("{1} FPS", "{1} GB", "{1} / {2} GB") is a text of its own too (PotExtractor's isText), so the
-     * unit also translates inside a longer value ("Storage 112 GB").
+     * "GB"): an acronym is never a text, so each has its entry here (with [UNITS_NOTE]). French writes "Go" for "GB".
+     * Symbols without letters ("%", "°") and "W" need none. Phase B review: a value with its unit ("{1} FPS", "{1} GB",
+     * "{1} / {2} GB") is a text of its own too, so the unit also translates inside a longer value ("Storage 112 GB").
      */
     val UNITS: Set<String> = setOf("FPS", "GB")
-    /** What the template says of a [UNITS] entry. */
+    /** A translator's note for a [UNITS] entry. */
     const val UNITS_NOTE = "a unit shown alone beside a number; keep it as short (about 4 letters)"
     /** A short word with two meanings ("Off" a state, "Off" a button): the entry with [context] first. */
     fun t(text: String, context: String): String = cat?.inContext(context, text) ?: text
@@ -611,6 +610,6 @@ object LangRules {
         return null
     }
 
-    /** "(partial)" below this share of the template translated. */
+    /** "(partial)" below this share of the English keys translated. */
     const val FULL = 0.95f
 }

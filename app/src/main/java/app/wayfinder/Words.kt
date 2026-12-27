@@ -654,14 +654,14 @@ internal object EqImportWords {
      *  which shows the file's own values. */
     fun from(name: String?, level: String): String =
         if (name != null) "Imported from $name. Preamp $level." else "Imported from a file. Preamp $level."
-    /** A preamp as shown: one decimal, never "-0". The unit stays out of the texts above (the template skips "dB"). */
+    /** A preamp as shown: one decimal, never "-0". The unit stays out of the texts above (texts with "dB" aren't translated). */
     fun levelOf(db: Float): String = String.format(java.util.Locale.ROOT, "%.1f", if (kotlin.math.abs(db) < 0.05f) 0f else db) + " dB"
     /** Said once, right after an import: a JamesDSP preset's other modules that were on. */
     fun notCarried(names: List<String>): String = "Not carried: ${names.joinToString(", ")}."
     /** 1.5-beta4 (review): in [notCarried], an Equalizer APO config's lines for other channels or devices. */
     const val OTHER_SCOPES = "EQ for other channels or devices"
     /** Said once, right after an import: points still past the editor's range (±12 dB) once the curve was moved to fit. The
-     *  range isn't typed here: the template leaves out any text with "dB" in it (PotExtractor reads it as code). */
+     *  range isn't typed here: text with "dB" in it is left untranslated (read as code). */
     const val LIMITED = "Some points were out of range and were limited."
     /** fix round b4i: [LIMITED] when points were cut: past the file cap (a -32 dB point, [limitedInFile]) or
      *  past the editor's range once moved to fit ([limitedByFit]); null when none were. */
@@ -751,4 +751,3 @@ object GuideWords {
     fun notesPlaceholder(game: Boolean, a: String): String =
         if (game) "Notes for this game: quests, codes, where you left off… ($a to write)" else "Notes for this app: codes, tips, where you left off… ($a to write)"
 }
-

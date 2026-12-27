@@ -397,7 +397,7 @@ internal fun SetupChecks(onAllOk: (() -> Unit)? = null, firstProblem: FocusReque
             Setup.useKeyboard(ctx)
         } }, {
         // build 18 (B21, FTU-09): "Force SELinux" only once "Check again" didn't help (it was said before anything was tried)
-        // 1.5.1 (D#128): the check on its own line, so the template reads the row's words
+        // 1.5.1 (D#128): the check on its own line, so a translation reads the row's words
         val reached = PServiceBridge.cachedAvailable()
         FixRow(reached, "Wayfinder can use the Thor's system service",
             "Wayfinder can't reach the Thor's system service yet", "Check again",

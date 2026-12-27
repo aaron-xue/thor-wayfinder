@@ -263,7 +263,7 @@ object SpeakerTune {
     fun boostStatus(): String = when {
         boost == 0 -> "Off"
         dp != null && dpBoost == boost -> "+$boost dB, with the speaker fix"
-        // 1.5.1 (D#128): a whole text per output, each in the template ("usb" / "bluetooth" lowered had no entry)
+        // 1.5.1 (D#128): a whole text per output, each its own entry ("usb" / "bluetooth" lowered had no entry)
         HeadphoneEq.active() -> when (HeadphoneEq.playing) {
             HeadphoneEq.Out.WIRED -> "+$boost dB, with the wired headphones EQ"
             HeadphoneEq.Out.USB -> "+$boost dB, with the USB audio EQ"

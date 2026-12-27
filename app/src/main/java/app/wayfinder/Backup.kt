@@ -26,7 +26,7 @@ import javax.crypto.spec.SecretKeySpec
  * only their own Game controls, through the same filter (their own parts kept, one made Home removed).
  */
 object Backup {
-    // 1.5.1 (D#128): what a file that can't be read says, each on a line of its own (the template reads texts by line, and
+    // 1.5.1 (D#128): what a file that can't be read says, each on a line of its own (a translation is one text per line, and
     // a line that reads JSON is skipped)
     private const val NOT_A_BACKUP = "That isn't a Wayfinder backup."
     private const val NEWER = "This backup was made by a newer Wayfinder: update Wayfinder first."

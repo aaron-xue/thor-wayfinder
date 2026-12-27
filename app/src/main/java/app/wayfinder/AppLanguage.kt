@@ -12,14 +12,13 @@ import android.content.res.Configuration
  *
  * With no language picked, the device's own language decides (a Thor in Chinese shows Chinese, one in another language
  * shows English): [LangRules.choose] is given the system locales. The translations are Android string resources
- * (res/values-<tag>/strings.xml, see [L10nRes]); the gettext PO files that used to live in assets/lang/ are gone. With
- * none shipped, More › Language lists English.
+ * (res/values-<tag>/strings.xml, see [L10nRes]). With none shipped, More › Language lists English.
  */
 object AppLanguage {
     /** Before Android 13 only: the language picked (a tag; absent = follow the device's language). */
     const val PREF = "app_language"
 
-    /** A language of the list: its tag ("en", "zh-Hans"), its own name, the share of the template it translates. */
+    /** A language of the list: its tag ("en", "zh-Hans"), its own name, the share of the English texts it translates. */
     class Lang(val tag: String, val name: String, val share: Float) { val partial: Boolean get() = share < LangRules.FULL }
 
     @Volatile private var appCtx: Context? = null

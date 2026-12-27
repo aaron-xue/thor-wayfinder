@@ -1349,7 +1349,7 @@ private fun PanelPageRow(layout: PanelLayout, page: Int, ui: PanelUi, takes: Boo
 /**
  * b3x (device passes V / W): Arrange's key line in its groups ("‹A› lift", "‹B› done"…), each kept whole, wrapping to a
  * second line (on one line the bottom screen cut "‹B› done" off with "…"; the top screen's panel is as wide). Two lines of
- * labelSmall fit the page row at the panel's capped font scale. Translated whole first (the template is one entry).
+ * labelSmall fit the page row at the panel's capped font scale. Translated whole first (one entry).
  * 1.5.1 (panel polish round 3, item 1e): internal, so the debug gallery draws this very line.
  * Round-3 review (finding 7): [end] = its groups end-aligned (Arrange's page row: the line's box is as wide as its widest
  * line, a short "‹B› done" sat at its start, a gap before the clock chip). Revert: drop the two `end = true` call sites.
