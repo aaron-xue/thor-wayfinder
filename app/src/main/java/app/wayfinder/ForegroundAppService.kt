@@ -3706,7 +3706,7 @@ class ForegroundAppService : AccessibilityService() {
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(android.R.drawable.ic_menu_compass)
             .setContentTitle("Wayfinder")
-            .setContentText(L10n.t("Running: open Wayfinder for settings"))       // 1.5-beta3 step K (F28)
+            .setContentText(L10n.t(R.string.wf_running_open_wayfinder_for_settings))       // 1.5-beta3 step K (F28)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()

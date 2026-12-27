@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.wayfinder.HelpText
+import app.wayfinder.R
 import app.wayfinder.ThorButton
 
 /*
@@ -166,7 +167,7 @@ fun Modifier.helpKey(id: String?, title: String? = null, words: String? = null):
                 else -> false
             }
         }
-        .semantics { customActions = listOf(CustomAccessibilityAction(tr("More about this")) { open(); true }) }
+        .semantics { customActions = listOf(CustomAccessibilityAction(tr(R.string.wf_more_about_this)) { open(); true }) }
 }
 
 /** A section's help button ([helpKey] on the group of its controls): any control in it without an entry of its own. */
@@ -201,7 +202,7 @@ fun HelpMark(id: String, title: String?, words: String?, focused: Boolean, retur
         .pointerInput(Unit) { detectTapGestures { tapNow() } }
         .semantics {
             role = Role.Button
-            contentDescription = tr("More about") + " " + tr(t ?: HelpText.entries[id]?.title.orEmpty())
+            contentDescription = tr(R.string.wf_more_about) + " " + tr(t ?: HelpText.entries[id]?.title.orEmpty())
             onClick { tapNow(); true }
         }, contentAlignment = Alignment.Center) {
         // b3y (T44, O-R3-1): the help button's badge as every face badge (Button colours: Y green under Thor rainbow, a pick

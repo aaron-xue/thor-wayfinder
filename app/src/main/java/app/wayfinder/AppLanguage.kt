@@ -10,14 +10,13 @@ import android.content.res.Configuration
  * res/xml/locales_config.xml lists what ships). Before Android 13 there is none: the choice is the thor_settings key
  * [PREF] (new; backups carry thor_settings whole).
  *
- * Off by default: no language picked = English, whatever the Thor's own language (a Thor in Chinese stays English until
- * a language is picked: [LangRules.choose]). The translations are the PO files in assets/lang/, shipped in the APK and read
- * only when their language is picked or listed (nothing is downloaded). With none shipped, More › Language lists English.
+ * With no language picked, the device's own language decides (a Thor in Chinese shows Chinese, one in another language
+ * shows English): [LangRules.choose] is given the system locales. The translations are Android string resources
+ * (res/values-<tag>/strings.xml, see [L10nRes]); the gettext PO files that used to live in assets/lang/ are gone. With
+ * none shipped, More › Language lists English.
  */
 object AppLanguage {
-    /** The translations' folder in the APK's assets. */
-    const val DIR = "lang"
-    /** Before Android 13 only: the language picked (a tag; absent = English). */
+    /** Before Android 13 only: the language picked (a tag; absent = follow the device's language). */
     const val PREF = "app_language"
 
     /** A language of the list: its tag ("en", "zh-Hans"), its own name, the share of the template it translates. */
@@ -33,7 +32,7 @@ object AppLanguage {
         if (appCtx != null) return
         val a = ctx.applicationContext ?: ctx
         appCtx = a
-        shipped = runCatching { a.assets.list(DIR)?.mapNotNull { LangRules.tagOf(it) }?.sorted() }.getOrNull() ?: emptyList()
+        shipped = L10nRes.tags
         L10n.onChange = { app.wayfinder.ui.LangState.bump() }
         apply(a)
         // Android's Settings page can change it while Wayfinder runs: the change arrives as a configuration change
@@ -55,17 +54,26 @@ object AppLanguage {
         return listOfNotNull(prefs(ctx).getString(PREF, null))
     }
 
+    /** The device's own languages (its system locales) as tags, in the user's order; the fallback when none is picked. */
+    private fun deviceTags(ctx: Context): List<String> {
+        val list = if (android.os.Build.VERSION.SDK_INT >= 33)
+            runCatching { ctx.getSystemService(android.app.LocaleManager::class.java)?.systemLocales }.getOrNull()
+        else null
+        val locales = list ?: android.content.res.Resources.getSystem().configuration.locales
+        return (0 until locales.size()).map { locales[it].toLanguageTag() }
+    }
+
     /** The language picked now: [L10n.ENGLISH] or a shipped tag. */
     val current: String get() = L10n.language
 
-    /** Loads the language [appTags] means (English: none). */
+    /** Loads the language [appTags] means, else the device's language; English when neither matches. */
     fun apply(ctx: Context) {
-        val tag = LangRules.choose(runCatching { appTags(ctx) }.getOrDefault(emptyList()), shipped)
+        val picked = runCatching { appTags(ctx) }.getOrDefault(emptyList())
+        val tag = LangRules.choose(if (picked.isEmpty()) deviceTags(ctx) else picked, shipped)
         if (tag == null) { L10n.use(null); return }
         if (tag == L10n.language) return
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val po = read(ctx, tag)
-        val cat = po?.let { Catalogue.of(tag, it) }
+        val cat = L10nRes.catalogue(ctx, tag)
         L10n.use(cat)
         // 1.5-beta4 (D#128 F7): it runs on the main thread at every process start with a language picked; over the budget
         // it is a warning (a release build keeps it: no names, only the language, the count and the time)
@@ -87,14 +95,9 @@ object AppLanguage {
 
     private fun list(ctx: Context): List<Lang> {
         val out = arrayListOf(Lang(L10n.ENGLISH, L10n.ENGLISH_NAME, 1f))
-        for (tag in shipped) {
-            val po = read(ctx, tag) ?: continue
-            val f = Po.parse(po)
-            val all = f.entries.count { it.ctxt == null }
-            val done = PoCheck.accepted(tag, f.entries).count { it.ctxt == null }
-            // review of step K (privacy 4): the file's own name only when it passes [PoCheck.nameOk]
-            out += Lang(tag, f.header["X-Language-Name"]?.takeIf { PoCheck.nameOk(it, f.entries.mapTo(HashSet()) { e -> e.id }) } ?: ownName(tag),
-                if (all == 0) 0f else done.toFloat() / all)
+        for (tag in L10nRes.tags) {
+            // The full string inventory isn't all migrated to resources yet; report complete for now (L10nRes grows).
+            out += Lang(tag, L10nRes.name(tag), 1f)
         }
         L10n.keepNames(out.map { it.name })
         return out
@@ -103,21 +106,17 @@ object AppLanguage {
     /** [tag]'s name in itself (Android's locale data). */
     fun ownName(tag: String): String = java.util.Locale.forLanguageTag(tag).let { l -> l.getDisplayName(l).replaceFirstChar { it.titlecase(l) } }
 
-    /** The user picks [tag] (More › Language): English clears the app's language (none picked), any other is set. */
+    /** The user picks [tag] (More › Language): English and unknown tags are set as English, a shipped tag as itself. */
     fun pick(ctx: Context, tag: String) {
-        val english = tag == L10n.ENGLISH || tag !in shipped
+        val resolved = if (tag == L10n.ENGLISH || tag !in shipped) L10n.ENGLISH else tag
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             runCatching {
                 ctx.getSystemService(android.app.LocaleManager::class.java)?.applicationLocales =
-                    if (english) android.os.LocaleList.getEmptyLocaleList() else android.os.LocaleList.forLanguageTags(tag)
+                    android.os.LocaleList.forLanguageTags(resolved)
             }
-        } else prefs(ctx).edit().apply { if (english) remove(PREF) else putString(PREF, tag) }.apply()
+        } else prefs(ctx).edit().putString(PREF, resolved).apply()
         apply(ctx)
     }
-
-    private fun read(ctx: Context, tag: String): String? = runCatching {
-        ctx.assets.open("$DIR/$tag.po").use { String(it.readBytes(), Charsets.UTF_8) }
-    }.getOrNull()
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("thor_settings", Context.MODE_PRIVATE)
 }

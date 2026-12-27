@@ -1238,10 +1238,10 @@ private fun MediaSeekBar(position: Long, dur: Long, seekable: Boolean, onPick: (
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val f = MediaSeek.toFraction(position, dur)
         // 1.5.1 (final review): TalkBack says "1:23 of 3:45" (it said "out of")
-        if (seekable) GlassSlider(f, Modifier.weight(1f).semantics { contentDescription = app.wayfinder.ui.tr("Playback position"); stateDescription = app.wayfinder.ui.tr("${MediaSeek.clock(position)} of ${MediaSeek.clock(dur)}") },
+        if (seekable) GlassSlider(f, Modifier.weight(1f).semantics { contentDescription = app.wayfinder.ui.tr(R.string.wf_playback_position); stateDescription = app.wayfinder.ui.tr("${MediaSeek.clock(position)} of ${MediaSeek.clock(dur)}") },
             step = MediaSeek.stepFraction(dur), height = if (inCell) MediaWords.SEEK else 18.dp, onChange = onPick)
         else Box(Modifier.weight(1f).height(4.dp).clip(androidx.compose.foundation.shape.CircleShape).background(g.track)
-            .clearAndSetSemantics { contentDescription = app.wayfinder.ui.tr("Playback position"); stateDescription = app.wayfinder.ui.tr("${MediaSeek.clock(position)} of ${MediaSeek.clock(dur)}") }) {
+            .clearAndSetSemantics { contentDescription = app.wayfinder.ui.tr(R.string.wf_playback_position); stateDescription = app.wayfinder.ui.tr("${MediaSeek.clock(position)} of ${MediaSeek.clock(dur)}") }) {
             Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(g.accent))
         }
         Text("${MediaSeek.clock(position)} / ${MediaSeek.clock(dur)}", color = g.textTertiary,

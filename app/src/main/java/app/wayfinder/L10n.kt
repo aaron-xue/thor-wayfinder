@@ -5,8 +5,8 @@ package app.wayfinder
  *
  * The English texts stay where they are in the code: a text is translated when it is SHOWN, at the few places every text
  * passes through (ui.Text / ui.Icon, ui.GlyphText, ui.measureMarked, Overlays' cues, the notifications), keyed by the English
- * itself. The translations are gettext PO files (assets/lang/<tag>.po, the English is the msgid), made from the template
- * wayfinder.pot (made from the code by a build script). English (no catalogue) returns its input: nothing changes for anyone
+ * itself. The translations are Android string resources (res/values-<tag>/strings.xml; L10nRes lists each English key and
+ * its resource). English (no catalogue) returns its input: nothing changes for anyone
  * until a language is picked (AppLanguage), and a text no entry matches stays English, never broken.
  *
  * - An entry may be a pattern: "Saved to {1}", "{1} apps on the top screen". It matches the finished English text, the
@@ -20,137 +20,14 @@ package app.wayfinder
  *   can't break the app, it shows English where it is wrong.
  */
 
-/** One entry of a PO file: [id] the English (msgid), [strs] its translation (msgstr, or msgstr[n] with [idPlural]). */
+/** One translation entry: [id] the English text the app looks up, [strs] its translation in the language (one form, or one
+ *  per plural form with [idPlural]). */
 class PoEntry(
     val id: String, val strs: List<String>, val ctxt: String? = null, val idPlural: String? = null,
-    val fuzzy: Boolean = false, val refs: List<String> = emptyList(), val notes: List<String> = emptyList(),
 ) {
     val str: String get() = strs.firstOrNull().orEmpty()
-    /** Has a translation to use: not fuzzy (a changed English the translator hasn't seen), every form filled. */
-    val translated: Boolean get() = !fuzzy && strs.isNotEmpty() && strs.all { it.isNotEmpty() }
-}
-
-/** The gettext PO format, our own reader and writer: msgctxt, msgid, msgid_plural, msgstr, msgstr[n], comments, UTF-8. */
-object Po {
-    class Problem(val line: Int, val why: String)
-    class File(val entries: List<PoEntry>, val header: Map<String, String>, val problems: List<Problem>)
-
-    private class Builder {
-        var ctxt: StringBuilder? = null; var id: StringBuilder? = null; var pl: StringBuilder? = null
-        val strs = java.util.TreeMap<Int, StringBuilder>()
-        var fuzzy = false; val refs = ArrayList<String>(); val notes = ArrayList<String>()
-        val started get() = ctxt != null || id != null || strs.isNotEmpty()
-    }
-
-    fun parse(text: String): File {
-        val entries = ArrayList<PoEntry>(); val problems = ArrayList<Problem>()
-        var b = Builder()
-        var field: StringBuilder? = null
-        fun flush(line: Int) {
-            if (b.started) {
-                val id = b.id
-                if (id == null) problems += Problem(line, "an entry without msgid")
-                else if (b.strs.isEmpty()) problems += Problem(line, "an entry without msgstr")
-                else {
-                    val n = b.strs.lastKey() + 1
-                    entries += PoEntry(id.toString(), (0 until n).map { b.strs[it]?.toString().orEmpty() }, b.ctxt?.toString(),
-                        b.pl?.toString(), b.fuzzy, b.refs.toList(), b.notes.toList())
-                }
-            }
-            b = Builder(); field = null
-        }
-        val lines = text.removePrefix("\uFEFF").replace("\r\n", "\n").split('\n')
-        for ((i, raw) in lines.withIndex()) {
-            val no = i + 1
-            val line = raw.trim()
-            when {
-                line.isEmpty() -> { if (b.strs.isNotEmpty()) flush(no); field = null }
-                line.startsWith("#~") || line.startsWith("#|") -> {}            // obsolete / previous: not used
-                line.startsWith("#") -> {
-                    if (b.strs.isNotEmpty()) flush(no)
-                    when {
-                        line.startsWith("#,") -> if (line.substring(2).split(',').any { it.trim() == "fuzzy" }) b.fuzzy = true
-                        line.startsWith("#:") -> b.refs += line.substring(2).trim()
-                        line.startsWith("#.") -> b.notes += line.substring(2).trim()
-                        else -> {}                                               // a translator's comment
-                    }
-                    field = null
-                }
-                line.startsWith("\"") -> {
-                    val f = field
-                    if (f == null) problems += Problem(no, "a string outside an entry") else unquote(line, no, problems)?.let { f.append(it) }
-                }
-                else -> {
-                    val sp = line.indexOf(' ').let { if (it < 0) line.length else it }
-                    val key = line.substring(0, sp); val rest = line.substring(sp).trim()
-                    val value = unquote(rest, no, problems) ?: ""
-                    when {
-                        key == "msgctxt" -> { if (b.strs.isNotEmpty() || b.id != null) flush(no); b.ctxt = StringBuilder(value); field = b.ctxt }
-                        key == "msgid" -> { if (b.strs.isNotEmpty() || b.id != null) flush(no); b.id = StringBuilder(value); field = b.id }
-                        key == "msgid_plural" -> { b.pl = StringBuilder(value); field = b.pl }
-                        key == "msgstr" -> { val s = StringBuilder(value); b.strs[0] = s; field = s }
-                        key.startsWith("msgstr[") && key.endsWith("]") -> {
-                            val n = key.substring(7, key.length - 1).toIntOrNull()
-                            if (n == null || n !in 0..5) { problems += Problem(no, "a bad plural index: $key"); field = null }
-                            else { val s = StringBuilder(value); b.strs[n] = s; field = s }
-                        }
-                        else -> { problems += Problem(no, "unknown keyword: $key"); field = null }
-                    }
-                }
-            }
-        }
-        flush(lines.size)
-        val head = entries.firstOrNull { it.id.isEmpty() && it.ctxt == null }
-        val header = head?.str?.split('\n')?.mapNotNull { l ->
-            val c = l.indexOf(':'); if (c <= 0) null else l.substring(0, c).trim() to l.substring(c + 1).trim()
-        }?.toMap() ?: emptyMap()
-        return File(entries.filter { it !== head }, header, problems)
-    }
-
-    /** A quoted PO string's text; null (and a problem) when it isn't one. */
-    private fun unquote(s: String, line: Int, problems: MutableList<Problem>): String? {
-        if (s.length < 2 || !s.startsWith("\"") || !s.endsWith("\"")) { problems += Problem(line, "not a quoted string"); return null }
-        val out = StringBuilder(); var i = 1
-        while (i < s.length - 1) {
-            val c = s[i]
-            if (c == '\\') {
-                when (val e = s.getOrNull(i + 1)) {
-                    'n' -> out.append('\n'); 't' -> out.append('\t'); 'r' -> out.append('\r')
-                    '"' -> out.append('"'); '\\' -> out.append('\\')
-                    else -> { problems += Problem(line, "an unknown escape: \\$e"); return null }
-                }
-                i += 2; continue
-            }
-            if (c == '"') { problems += Problem(line, "a quote inside a string"); return null }
-            out.append(c); i++
-        }
-        return out.toString()
-    }
-
-    /** [s] as a PO string, quoted. */
-    fun quote(s: String): String = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\t", "\\t")
-        .replace("\r", "\\r") + "\""
-
-    /** A PO / POT file: [header] lines first (as msgstr ""), then each entry with its notes and references. */
-    fun write(header: List<Pair<String, String>>, entries: List<PoEntry>): String {
-        val sb = StringBuilder()
-        sb.append("msgid ").append(quote("")).append("\nmsgstr ").append(quote("")).append('\n')
-        for ((k, v) in header) sb.append(quote("$k: $v\n")).append('\n')
-        for (e in entries) {
-            sb.append('\n')
-            for (n in e.notes) sb.append("#. ").append(n).append('\n')
-            for (r in e.refs) sb.append("#: ").append(r).append('\n')
-            if (e.fuzzy) sb.append("#, fuzzy\n")
-            e.ctxt?.let { sb.append("msgctxt ").append(quote(it)).append('\n') }
-            sb.append("msgid ").append(quote(e.id)).append('\n')
-            if (e.idPlural != null) {
-                sb.append("msgid_plural ").append(quote(e.idPlural)).append('\n')
-                val n = maxOf(e.strs.size, 2)
-                for (k in 0 until n) sb.append("msgstr[").append(k).append("] ").append(quote(e.strs.getOrNull(k).orEmpty())).append('\n')
-            } else sb.append("msgstr ").append(quote(e.str)).append('\n')
-        }
-        return sb.toString()
-    }
+    /** Has a translation to use: every form filled. */
+    val translated: Boolean get() = strs.isNotEmpty() && strs.all { it.isNotEmpty() }
 }
 
 /**
@@ -158,7 +35,7 @@ object Po {
  * v3: assets/THIRD_PARTY_NOTICES.txt), for whole numbers, written by us. Chinese and Japanese have one form ("other").
  */
 object PluralRules {
-    /** [lang]'s categories in CLDR's order (zero, one, two, few, many, other): a PO's msgstr[n] follow it. */
+    /** [lang]'s categories in CLDR's order (zero, one, two, few, many, other): a plural entry's forms follow it. */
     fun forms(lang: String): List<String> = when (base(lang)) {
         "ja", "zh", "ko", "vi", "th", "id", "ms", "lo", "my", "km" -> listOf("other")
         "ru", "uk", "be", "pl" -> listOf("one", "few", "many", "other")
@@ -347,13 +224,6 @@ object PoCheck {
 
     /** Not a text (SourceScan.isIdentifier's rule): no space, lower case / digits / _ only, or a route or key shape. */
     fun isIdentifier(s: String): Boolean = ' ' !in s && (Regex("^[a-z0-9_]+$").matches(s) || s.any { it in ":./#@*<>" })
-
-    /** Review of step K (privacy 4): a .po's X-Language-Name, shown on More › Language and kept untranslated app-wide, is
-     *  usable: one short line, no bidi or control character, no link, e-mail, phone or markup, and not one of the app's own
-     *  texts ([ids]: the file's msgids; such a name would keep that text English everywhere). Else the locale's own name. */
-    fun nameOk(name: String, ids: Set<String>): Boolean = name.isNotBlank() && name.length <= 40 && name == name.trim() &&
-        name.none { bidi(it) || control(it) || it.isWhitespace() && it != ' ' } && name !in ids &&
-        listOf(URL, EMAIL, PHONE, MARKUP).none { it.containsMatchIn(name) }
 
     /** The entries of [entries] fit to use: translated, no error, and in the template when [known] is given (an entry whose
      *  English changed or went is reported and left out). */
@@ -548,8 +418,6 @@ class Catalogue(val lang: String, entries: List<PoEntry>) {
         /** 1.5.1 (D#128): longer texts are never looked up by their other first letter (a user's text, a log). */
         const val RECASE_MAX = 200
         const val CACHE = 1024
-        /** [po]'s translations into [lang], the bad entries dropped ([PoCheck]). */
-        fun of(lang: String, po: String, known: Set<String>? = null): Catalogue = Catalogue(lang, PoCheck.accepted(lang, Po.parse(po).entries, known))
     }
 }
 
@@ -665,6 +533,8 @@ object L10n {
 
     /** [text] in the language picked; English: [text] itself. */
     fun t(text: String): String = cat?.translate(text) ?: text
+    /** [resId] (an R.string) in the language picked: the resource's English source looked up and translated. */
+    fun t(resId: Int): String = L10nRes.englishByResId[resId]?.let { t(it) } ?: ""
     /** 1.5.1 (D#128): TalkBack's words joined by ", " piece by piece ([Catalogue.spoken]); English: [text] itself. */
     fun tSpoken(text: String): String = cat?.spoken(text) ?: text
 
@@ -710,10 +580,6 @@ object L10n {
 
 /** Which language a stored choice means (pure, AppLanguageTest): Android's per-app language is the one source of truth. */
 object LangRules {
-    /** A PO's language tag from its file name ("zh-Hans.po"); null = not a translation file. */
-    fun tagOf(file: String): String? = file.takeIf { it.endsWith(".po") }?.removeSuffix(".po")
-        ?.takeIf { Regex("^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$").matches(it) }
-
     /** Does the locale [tag] (the app's language, "zh-CN") mean the shipped language [shipped] ("zh-Hans")? */
     fun matches(tag: String, shipped: String): Boolean {
         val t = norm(tag); val s = norm(shipped)
@@ -733,9 +599,8 @@ object LangRules {
     }
 
     /**
-     * The language to show for the app's own language list [appTags] (Android's per-app language, empty = none picked):
-     * the first shipped one it means; null = English. The DEVICE's language is never read: a Thor in Chinese shows English
-     * until a language is picked (step K default: nothing changes on an update).
+     * The language to show for [appTags] (the app's own language list, or the device's languages when none is picked):
+     * the first shipped one it means; null = English (an explicit "en", or nothing that matches).
      */
     fun choose(appTags: List<String>, shipped: Collection<String>): String? {
         for (t in appTags) {

@@ -40,6 +40,12 @@ fun tr(text: String): String {
     return app.wayfinder.L10n.t(text)
 }
 
+/** [resId] (an R.string) in the app's language, via its English source; drawn inside a composable, it redraws on change. */
+fun tr(resId: Int): String {
+    gen()
+    return app.wayfinder.L10n.t(resId)
+}
+
 /** Same as [tr] for an optional text (an icon's TalkBack words). */
 fun trOrNull(text: String?): String? = text?.let { tr(it) }
 

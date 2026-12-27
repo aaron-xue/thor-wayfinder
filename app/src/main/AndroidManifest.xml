@@ -64,7 +64,7 @@
             android:theme="@style/Theme.Wayfinder"
             android:taskAffinity="app.wayfinder.companion"
             android:launchMode="singleTask"
-            android:label="Guide &amp; notes"
+            android:label="@string/guide_and_notes"
             android:exported="false" />
 
         <activity
@@ -138,7 +138,7 @@
         <!-- #27 — the Thor Keyboard (input method) -->
         <service
             android:name=".keyboard.ThorKeyboardService"
-            android:label="Wayfinder Keyboard"
+            android:label="@string/wayfinder_keyboard"
             android:exported="true"
             android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>

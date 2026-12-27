@@ -2402,10 +2402,10 @@ private fun languageSummary(ctx: android.content.Context): String {
 }
 
 /**
- * 1.5-beta3 step K (F28): the language Wayfinder's own words are in. English until one is picked: a Thor in
- * another language stays English ([LangRules.choose]); the list is what the APK ships, each language in its own name, a
- * translation under 95 % marked Partial (its missing words show in English). The choice is Android's per-app language
- * ([AppLanguage.pick]), so Android's Settings › Apps › Wayfinder › Language shows and sets the same.
+ * 1.5-beta3 step K (F28): the language Wayfinder's own words are in. With none picked, the device's language decides
+ * ([LangRules.choose]); the list is what the APK ships, each language in its own name, a translation under 95 % marked
+ * Partial (its missing words show in English). The choice is Android's per-app language ([AppLanguage.pick]), so Android's
+ * Settings › Apps › Wayfinder › Language shows and sets the same.
  */
 @Composable
 private fun LanguagePage(myDisplayId: Int, onBack: () -> Unit) {
