@@ -2215,4 +2215,32 @@
     <string name="wf_two_apps_open_the_higher_performance_and_fan_win_buttons_and_lig">打开了两个应用？以性能和风扇更高者为准。按键和灯光跟随手柄。下屏：上屏的应用。</string>
     <string name="wf_buttons_you_make_for_keyboard_mouse_each_one_types_a_text_you_sa">你为键鼠制作的按键：每个按键可以输入你保存的文本，或按下 PC 游戏或应用需要的组合键：Ctrl+Z、F5 快速保存、Alt+Enter…</string>
     <string name="wf_game_controls_imported_macros_stay_off_until_you_turn_them_on">游戏控制已导入。宏保持关闭，直到你手动开启</string>
+    <string name="wf_off_charges_to_100" formatted="false">关闭：充电至 100%</string>
+    <string name="wf_on_charging_stops_at_80_so_the_battery_wears_out_more_slowly" formatted="false">开启：充到 80% 就停，电池老化更慢</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_direct_power_the_battery_res">开启：充电器现在为 Thor 供电（直接供电），电池休息</string>
+    <string name="wf_on_1_now_it_won_t_charge_more_and_stays_there_until_you_use_i" formatted="false">开启：现在是 {1}%。不会再充电，会保持这个电量直到你使用</string>
+    <string name="wf_on_not_charging_held_at_80" formatted="false">开启：不充电，保持在 80%</string>
+    <string name="wf_on_charging_it_stops_at_80" formatted="false">开启：正在充电，充到 80% 就停</string>
+    <string name="wf_on_charging_it_stops_at_80_1_now" formatted="false">开启：正在充电，充到 80% 就停（现在是 {1}%）</string>
+    <string name="wf_off_plugged_in_the_battery_charges">关闭：插着电，电池充电</string>
+    <string name="wf_on_by_itself_the_charger_runs_the_thor_the_battery_rests">自动开启：充电器为 Thor 供电，电池休息</string>
+    <string name="wf_on_by_itself_the_charger_runs_the_thor_the_battery_rests_at_1" formatted="false">自动开启：充电器为 Thor 供电，电池休息在 {1}%</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_the_battery_rests">开启：充电器现在为 Thor 供电；电池休息</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_the_battery_rests_at_1" formatted="false">开启：充电器现在为 Thor 供电；电池休息在 {1}%</string>
+    <string name="wf_on_plugged_in_the_thor_runs_from_the_charger_and_the_battery">开启：插着电，Thor 由充电器供电，电池休息</string>
+    <string name="wf_the_thor_draws_now_on_the_charger">Thor 当前的功耗，由充电器供电</string>
+    <string name="wf_the_thor_draws_now">Thor 当前的功耗</string>
+    <string name="wf_the_battery_rests">电池休息</string>
+    <string name="wf_1_part">1 个部件</string>
+    <string name="wf_1_parts" formatted="false">{1} 个部件</string>
+    <string name="wf_press_again_to_turn_off_1" formatted="false">再次按下以关闭 {1}</string>
+    <string name="wf_just_switching_screens_1_off_everything_brings_them_back" formatted="false">仅切换屏幕：{1} 已关闭。「全部」会把它们重新打开。</string>
+    <string name="wf_just_the_screen_switcher_or_everything_nothing_is_deleted_cha" formatted="false">仅屏幕切换功能，或全部。不会删除任何内容。可随时在 {1} 更改。</string>
+    <string name="wf_direct_power_on_at_1_the_battery_rests" formatted="false">直接供电在 {1}% 开启：电池休息</string>
+    <string name="wf_direct_power_on_while_you_play_the_battery_rests">游玩时直接供电开启：电池休息</string>
+    <string name="wf_off_only_the_switch_above_turns_it_on">关闭：只有上面的开关能开启它</string>
+    <string name="wf_on_at_1_and_above_while_plugged_in_charging_stops_there_and_t" formatted="false">插着电且在 {1}% 及以上时开启：充到该电量就停，电池休息</string>
+    <string name="wf_while_a_game_is_open_and_plugged_in_from_1_the_battery_rests" formatted="false">插电且游戏打开时，从 {1}% 起：电池休息、保持更凉</string>
+    <string name="wf_keyboard_mouse_is_off_turn_it_on_in_1" formatted="false">键鼠已关闭。在 {1} 中开启。</string>
+    <string name="wf_game_controls_are_off_turn_them_on_in_1" formatted="false">游戏控制已关闭。在 {1} 中开启。</string>
 </resources>

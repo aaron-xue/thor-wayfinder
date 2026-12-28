@@ -2216,4 +2216,32 @@
     <string name="wf_two_apps_open_the_higher_performance_and_fan_win_buttons_and_lig">Two apps open? The higher performance and fan win. Buttons and lights follow the controller. Bottom screen: the top app.</string>
     <string name="wf_buttons_you_make_for_keyboard_mouse_each_one_types_a_text_you_sa">Buttons you make for Keyboard &amp; mouse: each one types a text you save, or presses a key combo a PC game or app needs: Ctrl+Z, F5 quick save, Alt+Enter…</string>
     <string name="wf_game_controls_imported_macros_stay_off_until_you_turn_them_on">Game controls imported. Macros stay off until you turn them on</string>
+    <string name="wf_off_charges_to_100" formatted="false">Off: charges to 100 %</string>
+    <string name="wf_on_charging_stops_at_80_so_the_battery_wears_out_more_slowly" formatted="false">On: charging stops at 80 %, so the battery wears out more slowly</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_direct_power_the_battery_res">On: the charger runs the Thor now (Direct power), the battery rests</string>
+    <string name="wf_on_1_now_it_won_t_charge_more_and_stays_there_until_you_use_i" formatted="false">On: {1} % now. It won\'t charge more, and stays there until you use it</string>
+    <string name="wf_on_not_charging_held_at_80" formatted="false">On: not charging, held at 80 %</string>
+    <string name="wf_on_charging_it_stops_at_80" formatted="false">On: charging, it stops at 80 %</string>
+    <string name="wf_on_charging_it_stops_at_80_1_now" formatted="false">On: charging, it stops at 80 % ({1} % now)</string>
+    <string name="wf_off_plugged_in_the_battery_charges">Off: plugged in, the battery charges</string>
+    <string name="wf_on_by_itself_the_charger_runs_the_thor_the_battery_rests">On by itself: the charger runs the Thor, the battery rests</string>
+    <string name="wf_on_by_itself_the_charger_runs_the_thor_the_battery_rests_at_1" formatted="false">On by itself: the charger runs the Thor, the battery rests at {1} %</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_the_battery_rests">On: the charger runs the Thor now; the battery rests</string>
+    <string name="wf_on_the_charger_runs_the_thor_now_the_battery_rests_at_1" formatted="false">On: the charger runs the Thor now; the battery rests at {1} %</string>
+    <string name="wf_on_plugged_in_the_thor_runs_from_the_charger_and_the_battery">On: plugged in, the Thor runs from the charger and the battery rests</string>
+    <string name="wf_the_thor_draws_now_on_the_charger">the Thor draws now, on the charger</string>
+    <string name="wf_the_thor_draws_now">the Thor draws now</string>
+    <string name="wf_the_battery_rests">the battery rests</string>
+    <string name="wf_1_part">1 part</string>
+    <string name="wf_1_parts" formatted="false">{1} parts</string>
+    <string name="wf_press_again_to_turn_off_1" formatted="false">Press again to turn off {1}</string>
+    <string name="wf_just_switching_screens_1_off_everything_brings_them_back" formatted="false">Just switching screens: {1} off. Everything brings them back.</string>
+    <string name="wf_just_the_screen_switcher_or_everything_nothing_is_deleted_cha" formatted="false">Just the screen switcher, or everything. Nothing is deleted. Change it in {1} any time.</string>
+    <string name="wf_direct_power_on_at_1_the_battery_rests" formatted="false">Direct power on at {1} %: the battery rests</string>
+    <string name="wf_direct_power_on_while_you_play_the_battery_rests">Direct power on while you play: the battery rests</string>
+    <string name="wf_off_only_the_switch_above_turns_it_on">Off: only the switch above turns it on</string>
+    <string name="wf_on_at_1_and_above_while_plugged_in_charging_stops_there_and_t" formatted="false">On at {1} % and above while plugged in: charging stops there and the battery rests</string>
+    <string name="wf_while_a_game_is_open_and_plugged_in_from_1_the_battery_rests" formatted="false">While a game is open and plugged in, from {1} %: the battery rests and stays cooler</string>
+    <string name="wf_keyboard_mouse_is_off_turn_it_on_in_1" formatted="false">Keyboard &amp; mouse is off. Turn it on in {1}.</string>
+    <string name="wf_game_controls_are_off_turn_them_on_in_1" formatted="false">Game controls are off. Turn them on in {1}.</string>
 </resources>
