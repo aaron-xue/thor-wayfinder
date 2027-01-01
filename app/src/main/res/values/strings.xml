@@ -2496,4 +2496,65 @@
     <string name="wf_pulse_is_installed_it_manages_the_cpu_gpu_fan_and_refresh_rate_s">Pulse is installed: it manages the CPU, GPU, fan and refresh rate, so Wayfinder\'s per-game performance, fan and refresh rate are off: the two never fight. Use Pulse for those.</string>
     <string name="wf_another_app_limits_the_cpu_so_wayfinder_s_per_game_performance_i">Another app limits the CPU, so Wayfinder\'s per-game performance is off: the two never fight. Fan and refresh rate here still work.</string>
     <string name="wf_ayn_s_own_bottom_screen_off_was_on_the_bottom_screen_is_back_on">AYN\'s own bottom screen off was on: the bottom screen is back on</string>
+    <string name="wf_1_ready" formatted="false">{1} ready</string>
+    <string name="wf_player_1_2" formatted="false">player {1}</string>
+    <string name="wf_1_game_controls" formatted="false">{1} Game controls</string>
+    <string name="wf_back_1" formatted="false">Back: {1}</string>
+    <string name="wf_ayn_button_1" formatted="false">AYN button: {1}</string>
+    <string name="wf_pressing_the_touchpad_stays_its_back">Pressing the touchpad stays its Back</string>
+    <string name="wf_pressing_the_touchpad_does_what_you_set_it_to">Pressing the touchpad does what you set it to</string>
+    <string name="wf_pressing_the_touchpad_does_what_you_set_it_to_its_back_1" formatted="false">Pressing the touchpad does what you set it to. Its Back: {1}.</string>
+    <string name="wf_pressing_the_touchpad_stays_its_back_2">Pressing the touchpad stays its Back.</string>
+    <string name="wf_off_no_pointer_1" formatted="false">Off: no pointer. {1}.</string>
+    <string name="wf_usual">Usual</string>
+    <string name="wf_usual_1" formatted="false">Usual ({1})</string>
+    <string name="wf_away_kept">away, kept</string>
+    <string name="wf_away">away</string>
+    <string name="wf_away_2">Away</string>
+    <string name="wf_player_1_kept" formatted="false">player {1} kept</string>
+    <string name="wf_after_1_closes_player_2" formatted="false">after {1} closes: player {2}</string>
+    <string name="wf_now_player_1" formatted="false">now player {1}</string>
+    <string name="wf_away_its_place_is_kept_1" formatted="false">away: its place is kept {1}</string>
+    <string name="wf_away_its_place_is_kept_until_the_game_closes">away: its place is kept until the game closes</string>
+    <string name="wf_away_its_place_is_not_kept">away: its place is not kept</string>
+    <string name="wf_a_controller_that_goes_off_keeps_its_player_place_for_1" formatted="false">A controller that goes off keeps its player place for {1}.</string>
+    <string name="wf_a_controller_that_goes_off_keeps_its_player_place_until_the_game" formatted="false">A controller that goes off keeps its player place until the game it played closes, {1} at most.</string>
+    <string name="wf_wayfinder_keeps_both_also_while_it_s_off_for_a_while_1" formatted="false">Wayfinder keeps both, also while it\'s off for a while ({1}).</string>
+    <string name="wf_each_keeps_its_place_when_it_comes_back_within_1" formatted="false">each keeps its place when it comes back within {1}.</string>
+    <string name="wf_each_keeps_its_place_when_it_comes_back_before_the_game_closes">each keeps its place when it comes back before the game closes.</string>
+    <string name="wf_one_that_goes_off_gets_a_new_place_when_it_comes_back">one that goes off gets a new place when it comes back.</string>
+    <string name="wf_wayfinder_keeps_both_a_controller_off_for_less_than_1_or_reconne" formatted="false">Wayfinder keeps both: a controller off for less than {1}, or reconnected, keeps its place.</string>
+    <string name="wf_wayfinder_keeps_both_a_controller_that_goes_off_keeps_its_place">Wayfinder keeps both: a controller that goes off keeps its place until the game closes.</string>
+    <string name="wf_wayfinder_keeps_its_id_but_a_controller_that_goes_off_loses_its" formatted="false">Wayfinder keeps its id, but a controller that goes off loses its place: {1}.</string>
+    <string name="wf_1_works_as_the_thor_s" formatted="false">{1} works as the Thor\'s</string>
+    <string name="wf_1_works_as_home" formatted="false">{1} works as Home</string>
+    <string name="wf_off_1_goes_to_the_game_emulators_menu" formatted="false">Off: {1} goes to the game (emulators\' menu).</string>
+    <string name="wf_hold_1_for_your_combos_2" formatted="false">Hold {1} for your combos{2}.</string>
+    <string name="wf_1_goes_home_hold_it_for_your_combos_2" formatted="false">{1} goes home; hold it for your combos{2}.</string>
+    <string name="wf_1_goes_to_the_game" formatted="false">{1} goes to the game</string>
+    <string name="wf_hold_1_your_combos" formatted="false">hold {1}: your combos</string>
+    <string name="wf_1_tap_for_the_game_hold_for_combos" formatted="false">{1}: tap for the game, hold for combos</string>
+    <string name="wf_1_goes_home_hold_for_combos" formatted="false">{1}: goes home, hold for combos</string>
+    <string name="wf_1_home_hold_for_combos" formatted="false">{1}: Home, hold for combos</string>
+    <string name="wf_1_back" formatted="false">{1}: Back</string>
+    <string name="wf_what_1_does" formatted="false">What {1} does</string>
+    <string name="wf_what_the_1_does" formatted="false">What the {1} does</string>
+    <string name="wf_a_tap_goes_to_the_game_emulators_menu_hold_1_for_your_combos_2" formatted="false">A tap goes to the game (emulators\' menu); hold {1} for your combos{2}.</string>
+    <string name="wf_1_goes_to_the_game_emulators_menu_your_combos_stay_on_the_thor_s" formatted="false">{1} goes to the game (emulators\' menu). Your combos stay on the Thor\'s Home.</string>
+    <string name="wf_docked_1_plays_as_the_thor_s_controller_the_thor_s_buttons_are_o" formatted="false">Docked: {1} plays as the Thor\'s controller. The Thor\'s buttons are off until you undock</string>
+    <string name="wf_1_plays_as_it_too" formatted="false">{1} plays as it too</string>
+    <string name="wf_1_game_controls_2" formatted="false">{1}: Game controls</string>
+    <string name="wf_1_on_the_thor_game_controls" formatted="false">{1} on the Thor: Game controls</string>
+    <string name="wf_plays_as_the_thor_s_controller_player_1" formatted="false">plays as the Thor\'s controller, player {1}</string>
+    <string name="wf_this_game">this game</string>
+    <string name="wf_this_game_2">This game</string>
+    <string name="wf_all_of_1" formatted="false">all of {1}</string>
+    <string name="wf_the_thor_s">the Thor\'s</string>
+    <string name="wf_the_thor_s_2">The Thor\'s</string>
+    <string name="wf_its_1_controls" formatted="false">its {1} controls</string>
+    <string name="wf_use_its_1_controls" formatted="false">Use its {1} controls</string>
+    <string name="wf_its_own_for_1_again" formatted="false">Its own for {1} again</string>
+    <string name="wf_own">Own</string>
+    <string name="wf_thor_s">Thor\'s</string>
+    <string name="wf_plain">Plain</string>
 </resources>

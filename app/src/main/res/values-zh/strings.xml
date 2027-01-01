@@ -2495,4 +2495,65 @@
     <string name="wf_pulse_is_installed_it_manages_the_cpu_gpu_fan_and_refresh_rate_s">已安装 Pulse：它管理 CPU、GPU、风扇和刷新率，因此 Wayfinder 的每游戏性能、风扇和刷新率已关闭：两者不会互相冲突。这些请使用 Pulse。</string>
     <string name="wf_another_app_limits_the_cpu_so_wayfinder_s_per_game_performance_i">另一个应用限制了 CPU，因此 Wayfinder 的每游戏性能已关闭：两者不会互相冲突。这里的风扇和刷新率仍然有效。</string>
     <string name="wf_ayn_s_own_bottom_screen_off_was_on_the_bottom_screen_is_back_on">AYN 自带的关闭底部屏幕功能此前是开启的：底部屏幕已重新亮起</string>
+    <string name="wf_1_ready" formatted="false">{1} 已就绪</string>
+    <string name="wf_player_1_2" formatted="false">玩家 {1}</string>
+    <string name="wf_1_game_controls" formatted="false">{1} 游戏控制</string>
+    <string name="wf_back_1" formatted="false">Back：{1}</string>
+    <string name="wf_ayn_button_1" formatted="false">AYN 键：{1}</string>
+    <string name="wf_pressing_the_touchpad_stays_its_back">按下触摸板仍是它的 Back</string>
+    <string name="wf_pressing_the_touchpad_does_what_you_set_it_to">按下触摸板会执行你设置的动作</string>
+    <string name="wf_pressing_the_touchpad_does_what_you_set_it_to_its_back_1" formatted="false">按下触摸板会执行你设置的动作。它的 Back：{1}。</string>
+    <string name="wf_pressing_the_touchpad_stays_its_back_2">按下触摸板仍是它的 Back。</string>
+    <string name="wf_off_no_pointer_1" formatted="false">关闭：没有指针。{1}。</string>
+    <string name="wf_usual">常用</string>
+    <string name="wf_usual_1" formatted="false">常用（{1}）</string>
+    <string name="wf_away_kept">离开，已保留</string>
+    <string name="wf_away">离开</string>
+    <string name="wf_away_2">离开</string>
+    <string name="wf_player_1_kept" formatted="false">已保留玩家 {1}</string>
+    <string name="wf_after_1_closes_player_2" formatted="false">{1} 关闭后：玩家 {2}</string>
+    <string name="wf_now_player_1" formatted="false">现在是玩家 {1}</string>
+    <string name="wf_away_its_place_is_kept_1" formatted="false">离开：其位置保留 {1}</string>
+    <string name="wf_away_its_place_is_kept_until_the_game_closes">离开：其位置保留到游戏关闭</string>
+    <string name="wf_away_its_place_is_not_kept">离开：其位置不保留</string>
+    <string name="wf_a_controller_that_goes_off_keeps_its_player_place_for_1" formatted="false">关闭的控制器会保留其玩家位置 {1}。</string>
+    <string name="wf_a_controller_that_goes_off_keeps_its_player_place_until_the_game" formatted="false">关闭的控制器会保留其玩家位置，直到它游玩的游戏关闭，最长 {1}。</string>
+    <string name="wf_wayfinder_keeps_both_also_while_it_s_off_for_a_while_1" formatted="false">Wayfinder 会同时保留两者，即使它关闭一段时间（{1}）。</string>
+    <string name="wf_each_keeps_its_place_when_it_comes_back_within_1" formatted="false">每个在 {1} 内重新连接时都保留其位置。</string>
+    <string name="wf_each_keeps_its_place_when_it_comes_back_before_the_game_closes">每个在游戏关闭前重新连接时都保留其位置。</string>
+    <string name="wf_one_that_goes_off_gets_a_new_place_when_it_comes_back">关闭的控制器重新连接时会获得新位置。</string>
+    <string name="wf_wayfinder_keeps_both_a_controller_off_for_less_than_1_or_reconne" formatted="false">Wayfinder 会同时保留两者：关闭少于 {1} 或重新连接的控制器会保留其位置。</string>
+    <string name="wf_wayfinder_keeps_both_a_controller_that_goes_off_keeps_its_place">Wayfinder 会同时保留两者：关闭的控制器会保留其位置，直到游戏关闭。</string>
+    <string name="wf_wayfinder_keeps_its_id_but_a_controller_that_goes_off_loses_its" formatted="false">Wayfinder 会保留其 id，但关闭的控制器会失去其位置：{1}。</string>
+    <string name="wf_1_works_as_the_thor_s" formatted="false">{1} 作为 Thor 的按键使用</string>
+    <string name="wf_1_works_as_home" formatted="false">{1} 作为 Home 使用</string>
+    <string name="wf_off_1_goes_to_the_game_emulators_menu" formatted="false">关闭：{1} 发送给游戏（模拟器的菜单）。</string>
+    <string name="wf_hold_1_for_your_combos_2" formatted="false">长按 {1} 以使用你的组合键{2}。</string>
+    <string name="wf_1_goes_home_hold_it_for_your_combos_2" formatted="false">{1} 返回主屏；长按以使用你的组合键{2}。</string>
+    <string name="wf_1_goes_to_the_game" formatted="false">{1} 发送给游戏</string>
+    <string name="wf_hold_1_your_combos" formatted="false">长按 {1}：你的组合键</string>
+    <string name="wf_1_tap_for_the_game_hold_for_combos" formatted="false">{1}：轻点发送给游戏，长按用于组合键</string>
+    <string name="wf_1_goes_home_hold_for_combos" formatted="false">{1}：返回主屏，长按用于组合键</string>
+    <string name="wf_1_home_hold_for_combos" formatted="false">{1}：Home，长按用于组合键</string>
+    <string name="wf_1_back" formatted="false">{1}：Back</string>
+    <string name="wf_what_1_does" formatted="false">{1} 的作用</string>
+    <string name="wf_what_the_1_does" formatted="false">{1} 的作用</string>
+    <string name="wf_a_tap_goes_to_the_game_emulators_menu_hold_1_for_your_combos_2" formatted="false">轻点发送给游戏（模拟器的菜单）；长按 {1} 以使用你的组合键{2}。</string>
+    <string name="wf_1_goes_to_the_game_emulators_menu_your_combos_stay_on_the_thor_s" formatted="false">{1} 发送给游戏（模拟器的菜单）。你的组合键仍保留在 Thor 的 Home 上。</string>
+    <string name="wf_docked_1_plays_as_the_thor_s_controller_the_thor_s_buttons_are_o" formatted="false">已接入底座：{1} 作为 Thor 的控制器使用。Thor 的按键在你取消底座前保持关闭</string>
+    <string name="wf_1_plays_as_it_too" formatted="false">{1} 也以相同方式使用</string>
+    <string name="wf_1_game_controls_2" formatted="false">{1}：游戏控制</string>
+    <string name="wf_1_on_the_thor_game_controls" formatted="false">Thor 上的 {1}：游戏控制</string>
+    <string name="wf_plays_as_the_thor_s_controller_player_1" formatted="false">作为 Thor 的控制器使用，玩家 {1}</string>
+    <string name="wf_this_game">此游戏</string>
+    <string name="wf_this_game_2">此游戏</string>
+    <string name="wf_all_of_1" formatted="false">整个 {1}</string>
+    <string name="wf_the_thor_s">Thor 的</string>
+    <string name="wf_the_thor_s_2">Thor 的</string>
+    <string name="wf_its_1_controls" formatted="false">它的 {1} 控制</string>
+    <string name="wf_use_its_1_controls" formatted="false">使用它的 {1} 控制</string>
+    <string name="wf_its_own_for_1_again" formatted="false">再次为 {1} 使用它自己的控制</string>
+    <string name="wf_own">自己的</string>
+    <string name="wf_thor_s">Thor 的</string>
+    <string name="wf_plain">普通按键</string>
 </resources>
