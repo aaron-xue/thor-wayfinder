@@ -2557,4 +2557,156 @@
     <string name="wf_own">Own</string>
     <string name="wf_thor_s">Thor\'s</string>
     <string name="wf_plain">Plain</string>
+    <string name="wf_for_1_a_game_in_2" formatted="false">For {1}: a game in {2}</string>
+    <string name="wf_this_replaces_the_controls_you_have_for_1" formatted="false">This replaces the controls you have for {1}.</string>
+    <string name="wf_1_isn_t_installed_the_controls_wait_for_it" formatted="false">{1} isn\'t installed: the controls wait for it.</string>
+    <string name="wf_battery_1_cpu_2" formatted="false">Battery {1} · CPU: {2}</string>
+    <string name="wf_top_speeds_now_1" formatted="false">Top speeds now: {1}</string>
+    <string name="wf_the_game_s_screen">the game\'s screen</string>
+    <string name="wf_listening_press_the_button_1_should_become_2_cancels" formatted="false">Listening: press the button {1} should become  ·  {2} cancels</string>
+    <string name="wf_1_default" formatted="false">{1} (default)</string>
+    <string name="wf_1_and_2_combos" formatted="false">{1} and {2} combos</string>
+    <string name="wf_controller_1" formatted="false">Controller: {1}</string>
+    <string name="wf_1_plays_as_the_thor_s_now_this_one_is_its_own_player" formatted="false">{1} plays as the Thor\'s now: this one is its own player.</string>
+    <string name="wf_1_max_2" formatted="false">{1} % · max {2} %</string>
+    <string name="wf_keep_1_held_and_2" formatted="false">Keep {1} held, and {2}:</string>
+    <string name="wf_this_app_is_set_to_open_on_the_1_screen_its_opens_on_it_opens_th" formatted="false">This app is set to open on the {1} screen (its “Opens on”): it opens there.</string>
+    <string name="wf_1_button" formatted="false">{1} button</string>
+    <string name="wf_1_or_2_on_their_own_or_hold_one_button_3_and_press_a_second_4_on" formatted="false">{1} or {2} on their own, or hold one button{3} and press a second. {4} on its own {5}</string>
+    <string name="wf_1_2_or_two_buttons_tapped_twice_held" formatted="false">{1}, {2} or two buttons: tapped, twice, held…</string>
+    <string name="wf_types_1" formatted="false">Types: {1}</string>
+    <string name="wf_player_1_first_emulators_remember_a_controller_by_its_id_and_pla" formatted="false">Player 1 first. Emulators remember a controller by its id and place: map it once in the emulator. A change is made now if no game is running, else when the next game starts. A controller you connect later goes {1}; {2} An app or game can put the Thor first or last (from its next start). Moving the Thor after a controller needs Game controls on.{3}</string>
+    <string name="wf_player_1_3" formatted="false">Player {1}</string>
+    <string name="wf_1_is_still_running_the_new_order_applies_when_the_next_game_star" formatted="false">{1} is still running: the new order applies when the next game starts.</string>
+    <string name="wf_set_up_when_it_s_back">· set up when it\'s back</string>
+    <string name="wf_all_of_1_2" formatted="false">All of {1}</string>
+    <string name="wf_edit_them_in_1" formatted="false">Edit them in {1}.</string>
+    <string name="wf_goes_to_1_held_too_no_back_combos_here" formatted="false">Goes to {1} (held too): no Back combos here</string>
+    <string name="wf_whether_the_controller_goes_with_it_1" formatted="false">Whether the controller goes with it: {1}.</string>
+    <string name="wf_1_result">1 result</string>
+    <string name="wf_a_backup_from_1_made_by_wayfinder_on_this_thor" formatted="false">A backup from {1}, made by Wayfinder on this Thor.</string>
+    <string name="wf_after_this_long_without_a_touch_1_to_turn_it_back_on" formatted="false">After this long without a touch; {1} to turn it back on</string>
+    <string name="wf_for_safety_only_its_game_controls_are_taken_1_and_2_its_wayfinde" formatted="false">For safety, only its game controls are taken: {1} and {2}. Its Wayfinder combos and settings are not imported.</string>
+    <string name="wf_it_brings_back_everything_combos_app_and_game_controls_1_the_qui" formatted="false">It brings back everything: combos, app and game controls, {1}the quick panel, keyboard, lights, sound and sleep settings. What you have now is replaced, and Wayfinder restarts.</string>
+    <string name="wf_only_when_wayfinder_opens_on_the_top_screen_it_opens_on_the_bott" formatted="false">Only when Wayfinder opens on the top screen. It opens on the bottom now: {1}</string>
+    <string name="wf_saved_to_pictures_screenshots_1_recordings_where_you_choose_belo" formatted="false">Saved to Pictures / Screenshots · {1}. Recordings where you choose below, both where your gallery apps see them. Screenshots capture everything shown, even what apps hide from them (passwords, banking).{2}</string>
+    <string name="wf_version_1" formatted="false">Version {1}</string>
+    <string name="wf_wayfinder_1_is_an_independent_project_not_affiliated_with_endors" formatted="false">Wayfinder {1} is an independent project, not affiliated with, endorsed or sponsored by AYN or any other company named in it. AYN, Thor and Odin are trademarks of AYN; other names are trademarks of their owners, used only to describe compatibility.</string>
+    <string name="wf_where_wayfinder_opens_1" formatted="false">Where Wayfinder opens. {1}</string>
+    <string name="wf_make_wayfinder_simpler_1" formatted="false">make Wayfinder simpler · {1}</string>
+    <string name="wf_1_saved_two_apps_one_press" formatted="false">{1} saved · two apps, one press</string>
+    <string name="wf_sending_to_1" formatted="false">Sending to: {1}</string>
+    <string name="wf_the_clipboard_list_needs_wayfinder_keyboard_as_your_keyboard_1" formatted="false">The clipboard list needs Wayfinder Keyboard as your keyboard ({1}).</string>
+    <string name="wf_click_1_again_to_exit" formatted="false">click {1} · again to exit</string>
+    <string name="wf_1_closes" formatted="false">{1} closes</string>
+    <string name="wf_also_on_the_keyboard_the_1_key_or_click_the_left_stick" formatted="false">Also on the keyboard: the {1} key, or click the left stick.</string>
+    <string name="wf_languages_1_on" formatted="false">Languages · {1} on</string>
+    <string name="wf_apps_on_the_bottom_screen_play_1_2_against_3" formatted="false">Apps on the bottom screen play {1} ({2} against {3})</string>
+    <string name="wf_stick_lights_1" formatted="false">Stick lights · {1}</string>
+    <string name="wf_to_give_one_game_its_own_lights_1" formatted="false">To give one game its own lights: {1}.</string>
+    <string name="wf_page_1" formatted="false">Page {1}</string>
+    <string name="wf_swap_delete_or_build_pairs_from_a_list_1" formatted="false">Swap, delete or build pairs from a list: {1}.</string>
+    <string name="wf_the_screenshot_combo_doesn_t_ask_it_takes_the_usual_one_set_in_1" formatted="false">The screenshot combo doesn\'t ask: it takes the usual one, set in {1}.</string>
+    <string name="wf_on_ayn_opens_wayfinder_s_panel_press_it_again_or_1_to_close_noth" formatted="false">On: AYN opens Wayfinder\'s panel; press it again or {1} to close. Nothing of AYN\'s is changed either way.</string>
+    <string name="wf_on_a_tap_of_1_on_a_connected_controller_or_docked_on_a_tv_opens" formatted="false">On: a tap of {1} on a connected controller, or docked on a TV, opens the panel. A second tap goes home. {2} for your combos as usual.</string>
+    <string name="wf_on_the_d_pad_and_1_move_around_the_panel_2_closes_it_the_game_ge" formatted="false">On: the D-pad and {1} move around the panel, {2} closes it. The game gets the controller back when it closes.</string>
+    <string name="wf_now_1" formatted="false">Now: {1}</string>
+    <string name="wf_keep_for_1" formatted="false">Keep for {1}</string>
+    <string name="wf_open_1" formatted="false">Open {1}</string>
+    <string name="wf_1_of_2" formatted="false">{1} of {2}</string>
+    <string name="wf_both_sticks_move_the_game_s_1_stick_the_one_pushed_further_wins" formatted="false">Both sticks move the game\'s {1} stick; the one pushed further wins. Invert it on the {2} stick\'s feel.</string>
+    <string name="wf_bottom_screen_while_1_is_on_top" formatted="false">Bottom screen while {1} is on top</string>
+    <string name="wf_colours_and_brightness_1_2" formatted="false">Colours and brightness: {1}{2}</string>
+    <string name="wf_games_in_1_each_can_have_its_own_controls" formatted="false">Games in {1}: each can have its own controls</string>
+    <string name="wf_its_page_s_motion_aim_works_here_1" formatted="false">Its page\'s motion aim works here ({1}).</string>
+    <string name="wf_motion_aim_1" formatted="false">Motion aim · {1}</string>
+    <string name="wf_performance_1" formatted="false">Performance · {1}</string>
+    <string name="wf_pick_up_to_1_keys_together_held_at_once_like_ctrl_c_one_after_an" formatted="false">Pick up to {1} keys. Together: held at once, like Ctrl + C. One after another: typed in order.</string>
+    <string name="wf_press_two_buttons_together_for_something_else_1_2_3_those_two_th" formatted="false">Press two buttons together for something else ({1} + {2} → {3}). Those two then reach the game {4} ms late.</string>
+    <string name="wf_share_the_controls_for_1" formatted="false">Share the controls for {1}</string>
+    <string name="wf_speed_1" formatted="false">Speed {1}</string>
+    <string name="wf_starts_as_a_copy_of_1_s" formatted="false">Starts as a copy of {1}\'s</string>
+    <string name="wf_usual_from_1_it_changes_the_next_time_it_starts" formatted="false">Usual: from {1}. It changes the next time it starts.</string>
+    <string name="wf_whether_1_keeps_running_or_reopens_there_2" formatted="false">Whether {1} keeps running or reopens there: {2}.</string>
+    <string name="wf_1_2_does" formatted="false">{1} + {2} does…</string>
+    <string name="wf_1_2_steps_3_s_4_or_5_stops_it" formatted="false">{1} / {2} steps · {3} s · {4} or {5} stops it</string>
+    <string name="wf_1_becomes" formatted="false">{1} becomes</string>
+    <string name="wf_1_chords_at_most_remove_one_to_add_another" formatted="false">{1} chords at most: remove one to add another.</string>
+    <string name="wf_1_its_earlier_controls" formatted="false">{1} its earlier controls</string>
+    <string name="wf_1_its_own_controls" formatted="false">{1}: its own controls</string>
+    <string name="wf_1_this_game" formatted="false">{1}: this game</string>
+    <string name="wf_add_1" formatted="false">Add: {1}</string>
+    <string name="wf_in_the_panel_1" formatted="false">In the panel ({1})</string>
+    <string name="wf_1_picks_it_up_to_move_it_d_pad_then_2" formatted="false">{1} picks it up to move it (D-pad, then {2}).</string>
+    <string name="wf_battery_1_mah_now_vs_2_mah_design_3" formatted="false">Battery: {1} mAh now vs {2} mAh design ({3} %)</string>
+    <string name="wf_best_1_h_worst_2_h_3_of_3_h_or_more" formatted="false">Best {1} %/h · worst {2} %/h · {3} of 3 h or more</string>
+    <string name="wf_1_days_2_h_3" formatted="false">{1} days: {2} %/h{3}</string>
+    <string name="wf_no_app_matches_1" formatted="false">No app matches “{1}”.</string>
+    <string name="wf_wayfinder_doesn_t_read_other_controllers_now_1" formatted="false">Wayfinder doesn\'t read other controllers now: {1}.</string>
+    <string name="wf_at_rest_1_from_centre" formatted="false">At rest: {1} % from centre</string>
+    <string name="wf_deadzone_for_1_every_game" formatted="false">Deadzone for {1}, every game:</string>
+    <string name="wf_currently_used_by_1_saving_moves_it_here" formatted="false">Currently used by “{1}”: saving moves it here.</string>
+    <string name="wf_use_my_usual_combo_1" formatted="false">Use my usual combo ({1})</string>
+    <string name="wf_no_notes_for_1_yet_write_them_in_the_full_page_full_page" formatted="false">No notes for {1} yet: write them in the full page (Full page).</string>
+    <string name="wf_nothing_matches_1" formatted="false">Nothing matches “{1}”.</string>
+    <string name="wf_press_here_once_you_ve_read_this">Press here once you\'ve read this.</string>
+    <string name="wf_top_1_bottom_2" formatted="false">top {1}, bottom {2}</string>
+    <string name="wf_size_1" formatted="false">Size: {1}</string>
+    <string name="wf_cpu_load_gpu_1" formatted="false">CPU load · GPU {1} %</string>
+    <string name="wf_battery_1_hot" formatted="false">Battery {1} · hot</string>
+    <string name="wf_battery_1_warm" formatted="false">Battery {1} · warm</string>
+    <string name="wf_battery_low_1_left" formatted="false">Battery low · {1} left</string>
+    <string name="wf_battery_very_low_1_left" formatted="false">Battery very low · {1} left</string>
+    <string name="wf_battery_1_left" formatted="false">Battery · {1} left</string>
+    <string name="wf_power_80_limit" formatted="false">Power · 80 % limit</string>
+    <string name="wf_storage_free_card_1_gb" formatted="false">Storage free · card {1} GB</string>
+    <string name="wf_this_session_battery_1" formatted="false">This session · battery {1}</string>
+    <string name="wf_controls_just_for_1" formatted="false">+  Controls just for {1}</string>
+    <string name="wf_game_controls_are_off_in_1_so_these_changes_do_nothing_now" formatted="false">Game controls are off in {1}, so these changes do nothing now.</string>
+    <string name="wf_your_first_change_turns_game_controls_on_for_1" formatted="false">Your first change turns Game controls on for {1}.</string>
+    <string name="wf_off_1_reads_the_thor_s_buttons_directly_for_a_game_that_ignores" formatted="false">Off: {1} reads the Thor\'s buttons directly, for a game that ignores Game controls. Nothing here works then.</string>
+    <string name="wf_press_it_1_cancels" formatted="false">Press it… · {1} cancels</string>
+    <string name="wf_press_the_control_you_want_1_cancels" formatted="false">Press the control you want · {1} cancels</string>
+    <string name="wf_press_the_two_buttons_1_2_cancels" formatted="false">Press the two buttons…  {1}   ·   {2} cancels</string>
+    <string name="wf_the_controller_is_set_to_always_top_bottom_1_it_stays" formatted="false">The controller is set to Always top / bottom ({1}): it stays.</string>
+    <string name="wf_usual_its_own_1_left_2_right_from_3" formatted="false">Usual: its own, {1} % left, {2} % right, from {3}.</string>
+    <string name="wf_remove_1" formatted="false">Remove  ·  {1}</string>
+    <string name="wf_last_sleep_1_2" formatted="false">Last sleep: {1} · −{2} %</string>
+    <string name="wf_deep_sleep_1" formatted="false"> · deep sleep {1} %</string>
+    <string name="wf_a_full_battery_would_last_about_1_h_asleep" formatted="false"> · a full battery would last about {1} h asleep</string>
+    <string name="wf_1_sleep">1 sleep</string>
+    <string name="wf_1_sleeps" formatted="false">{1} sleeps</string>
+    <string name="wf_1_second">1 second</string>
+    <string name="wf_1_seconds" formatted="false">{1} seconds</string>
+    <string name="wf_1_minute">1 minute</string>
+    <string name="wf_1_minutes" formatted="false">{1} minutes</string>
+    <string name="wf_1_hour">1 hour</string>
+    <string name="wf_1_hours" formatted="false">{1} hours</string>
+    <string name="wf_1_min" formatted="false">{1} min</string>
+    <string name="wf_once">once</string>
+    <string name="wf_1_times" formatted="false">{1} times</string>
+    <string name="wf_1_change">1 change</string>
+    <string name="wf_1_changes" formatted="false">{1} changes</string>
+    <string name="wf_1_copy">1 copy</string>
+    <string name="wf_1_copies" formatted="false">{1} copies</string>
+    <string name="wf_1_game">1 game</string>
+    <string name="wf_1_games" formatted="false">{1} games</string>
+    <string name="wf_1_app">1 app</string>
+    <string name="wf_1_apps" formatted="false">{1} apps</string>
+    <string name="wf_1_combo">1 combo</string>
+    <string name="wf_1_combos" formatted="false">{1} combos</string>
+    <string name="wf_1_language">1 language</string>
+    <string name="wf_1_languages" formatted="false">{1} languages</string>
+    <string name="wf_1_connected">1 connected</string>
+    <string name="wf_1_connected_2" formatted="false">{1} connected</string>
+    <string name="wf_1_controller">1 controller</string>
+    <string name="wf_1_controllers" formatted="false">{1} controllers</string>
+    <string name="wf_1_step">1 step</string>
+    <string name="wf_1_steps" formatted="false">{1} steps</string>
+    <string name="wf_4_keys">4 keys</string>
+    <string name="wf_4_directions">4 directions</string>
+    <string name="wf_1_kept">1 kept</string>
+    <string name="wf_1_left" formatted="false">{1} left</string>
+    <string name="wf_all_off">all off</string>
+    <string name="wf_everything_on">everything on</string>
 </resources>
