@@ -61,7 +61,7 @@ object Tuners {
     fun note(name: String) = if (name == OTHER) OTHER_NOTE else if (name == "Pulse") "Pulse is installed: it manages the CPU, GPU, fan and refresh rate, so " +
         "Wayfinder's per-game performance, fan and refresh rate are off: the two never fight. Use Pulse for those."
         else "$name is installed: it manages the CPU, so Wayfinder's per-game performance is off. The two never fight. " +
-        "Use $name's own settings; fan and refresh rate here still work."
+        "Use the app's own settings; fan and refresh rate here still work."
 
     /** 1.5.1 (GitHub #170): [note] when another app holds the CPU limits. */
     const val OTHER_NOTE = "Another app limits the CPU, so Wayfinder's per-game performance is off: the two never fight. " +

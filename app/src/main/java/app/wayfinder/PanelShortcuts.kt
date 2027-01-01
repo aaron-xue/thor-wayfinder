@@ -60,7 +60,7 @@ object PanelShortcuts {
             val route = AppConfigStore.get(OpenTargets.appPkg(id)).route
             Info(Icons.Rounded.Apps, it, if (route == Route.ANY) "Opens $it on the screen with the controller."
                 else "Opens $it on the ${route.label.lowercase()} screen, as its “Opens on” says.", Group.OPEN, OpenTargets.appPkg(id)) }   // the lookup finds the label by its capital (L10n.Catalogue.recased)
-        id.startsWith("pair:") -> Info(Icons.Rounded.ViewAgenda, OpenTargets.label(ctx, id).removePrefix("Open the pair "),
+        id.startsWith("pair:") -> Info(Icons.Rounded.ViewAgenda, OpenTargets.label(ctx, id).removePrefix("Open the pair ").removePrefix("打开配对 "),
             "Opens this app pair, each app on its screen.", Group.OPEN)
         // build 18 (round 2): a page tile is named by the page registry, as its picker lists it — not by trimming the combo's
         // label (C10 made the home page's "Open Wayfinder", which had no prefix to trim). Home reads as the "hub" tile does.

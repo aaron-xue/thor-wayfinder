@@ -84,11 +84,12 @@ internal fun ThorFaceCard() {
         "Face buttons: every app",                                 // build 18 (C7, CTL-08): one title on both cards
         // step C review (mockups 3): the ring's legend first, today's words after it (nothing removed)
         "$RING_LEGEND " + when (style) {
-            FaceStyle.NINTENDO -> "Nintendo: as printed, $ok on the right confirms"
-            FaceStyle.XBOX -> "Xbox: $ok at the bottom confirms"
-            FaceStyle.PLAYSTATION -> "PlayStation: $ok at the bottom confirms" + if (ButtonNames.asPrinted) "" else ", PlayStation's marks everywhere"
-        } + ". " + (if (others) "Connected controllers: PlayStation, Xbox and Nintendo ones use their own; the rest do as the Thor. One"
-            else "One") + " game differently: Game controls" + (Say.combo(ThorAction.GAME_CONTROLS, ButtonNames.thorLook)?.let { " ($it)" } ?: "") + ".",
+            FaceStyle.NINTENDO -> L10n.t("Nintendo: as printed, {1} on the right confirms").replace("{1}", ok)
+            FaceStyle.XBOX -> L10n.t("Xbox: {1} at the bottom confirms").replace("{1}", ok)
+            FaceStyle.PLAYSTATION -> L10n.t("PlayStation: {1} at the bottom confirms").replace("{1}", ok) +
+                (if (ButtonNames.asPrinted) "" else L10n.t(", PlayStation's marks everywhere"))
+        } + ". " + (if (others) L10n.t("Connected controllers: PlayStation, Xbox and Nintendo ones use their own; the rest do as the Thor. ")
+            else "") + L10n.t("One game differently: Game controls") + (Say.combo(ThorAction.GAME_CONTROLS, ButtonNames.thorLook)?.let { " ($it)" } ?: "") + ".",
     help = "thor:face") {
         // written as the one chosen (from AYN's "Ban On Use" too); the observer updates the style
         // 1.5-beta3 step C (V2): each style as the Thor's four buttons, the one that confirms ringed

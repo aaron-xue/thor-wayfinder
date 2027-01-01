@@ -3698,9 +3698,9 @@ class ForegroundAppService : AccessibilityService() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(channelId) == null) {
             val channel = NotificationChannel(
-                channelId, "Wayfinder Service",
+                channelId, L10n.t("Wayfinder Service"),
                 NotificationManager.IMPORTANCE_LOW
-            ).apply { description = "Keeps Wayfinder running for your combos and screens" }
+            ).apply { description = L10n.t("Keeps Wayfinder running for your combos and screens") }
             nm.createNotificationChannel(channel)
         }
         val notification = NotificationCompat.Builder(this, channelId)

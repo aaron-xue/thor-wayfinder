@@ -111,7 +111,7 @@ internal object ChordHoldRules {
     fun note(mod: String, b: ThorButton, btn: String): String {
         val first = "$mod still reaches the game; $btn is hidden from it."
         return when (unit(b)) {
-            L2, R2 -> "$first With Game controls off, $btn's pull still reaches the game."
+            L2, R2 -> "$first With Game controls off, its pull still reaches the game."
             // 1.5-beta3 D-10 review: the whole stick is held back while the modifier is held (every way, small pushes too)
             LS -> "$mod still reaches the game; the left stick is hidden from it while $mod is held. With Game controls off, the stick still moves the game."
             RS -> "$mod still reaches the game; the right stick is hidden from it while $mod is held. With Game controls off, the stick still moves the game."
