@@ -49,6 +49,16 @@ fun tr(resId: Int): String {
 /** Same as [tr] for an optional text (an icon's TalkBack words). */
 fun trOrNull(text: String?): String? = text?.let { tr(it) }
 
+/** Same as [tr], but a kept name drawn as an ordinary UI word ("Back" on the page's Back pill) is looked up like any
+ *  text when an entry exists; a name badge or a key cap keeps [tr]'s behaviour. */
+fun trUi(text: String): String {
+    gen()
+    return app.wayfinder.L10n.tUi(text)
+}
+
+/** Same as [trUi] for an optional text. */
+fun trOrNullUi(text: String?): String? = text?.let { trUi(it) }
+
 /** 1.5-beta4 (D#128 P4): [text] in the sense its drawing path gives ([sense]: null = plain; [app.wayfinder.L10n.NAME] = a
  *  button's or key's name, kept as printed; a context of [app.wayfinder.L10n.CONTEXTS]: that meaning's entry first). */
 fun tr(text: String, sense: String?): String {

@@ -147,14 +147,17 @@ internal fun PadFaceCard(pad: ExtPadsCtl.Pad) {
     val seatGrey = docked && !ExtPadsCtl.seatDocked
     // the line: docked now, what confirms; else what the choice does — the rest behind "?" (split by hand: the whole text
     // has no cut Say.split takes, and the line said every word)
-    val (line, rest) = Say.split(desc)
+    // Look up the whole sentence before Say.split cuts it: the catalogue's entries are whole sentences, so translating
+    // the English fragments after the cut left this description in English.
+    val whole = app.wayfinder.ui.tr(desc, app.wayfinder.ui.LocalWordSense.current)
+    val (line, rest) = if (whole != desc) whole to null else Say.split(desc)
     val short = when {
         seatGrey -> "${FaceWords.nowThor(dockedOk, thorStyle.label)} ${FaceWords.SEAT_GREY}"
         docked && own -> FaceWords.dockedOwn(Say.menu(ThorButton.A, look))
         docked -> "Docked now: ${FaceWords.thorOk(dockedOk, thorStyle.label)}"
         else -> line
     }
-    val more = listOfNotNull(if (docked) desc else rest, "Remembered for this controller.",
+    val more = listOfNotNull(if (docked) whole else rest, "Remembered for this controller.",
         (if (own) FaceWords.DOCKED_KEEPS else "Docked, it follows the Thor's ${thorStyle.label} buttons: $dockedOk confirms.").takeIf { !docked }).joinToString(" ")
     // build 18 (C7, CTL-08): the same title as the Thor's card (two titles for one setting before)
     // step C review (mockups 3): the ring's legend is the line (the approved mockup's), today's line first behind "?" (and

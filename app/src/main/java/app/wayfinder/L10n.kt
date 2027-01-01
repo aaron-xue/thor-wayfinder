@@ -122,7 +122,8 @@ object PoCheck {
         val out = ArrayList<Finding>()
         val id = e.id
         if (known != null && id !in known) out += Finding(id, "not in the key list (the English changed or went)", warning = true)
-        if (L10n.isKept(id)) out += Finding(id, "a name that is never translated")
+        // a kept name CAN have an entry now (L10n.tUi: the Back pill's "Back"): only a warning, never an error
+        if (L10n.isKept(id)) out += Finding(id, "a name that is never translated", warning = true)
         // 1.5.1 (D#128): a lower-case word the app shows alone or in a list ("full", "low": [L10n.WORDS]) is a text
         if (isIdentifier(id) && id !in L10n.WORDS) out += Finding(id, "an identifier, not a text")
         for ((k, s) in e.strs.withIndex()) {
@@ -241,6 +242,10 @@ internal class PoPattern(val english: String, val translated: String) {
     val regex: Regex
     /** A whole word of a piece, to find the pattern by ([Catalogue]'s index); null = tried for every text. */
     val key: String?
+    /** A connector-only pattern ("{1} of {2}", "{1} to {2}"): its pieces hold no word but a connector, so without a guard
+     *  it matches ANY sentence that ends the same way ("How to Use" → "How 至 Use"). Its values must be plain numbers
+     *  (its texts are counts and ranges: "2 of 5", "1 to 3"). */
+    val numericOnly: Boolean
 
     init {
         val p = ArrayList<String>(); val o = ArrayList<Int>(); var last = 0
@@ -253,6 +258,8 @@ internal class PoPattern(val english: String, val translated: String) {
                 (i == 0 || w.range.first > 0) && (i == p.lastIndex || w.range.last < piece.length - 1)
             }?.value
         }
+        val words = p.flatMap { WORD.findAll(it).map { w -> w.value.lowercase() } }
+        numericOnly = o.size >= 2 && words.isNotEmpty() && words.all { it in CONNECTOR_WORDS }
     }
 
     /** 1.5-beta4 (D#128 F5): a value and one word ("{1} seconds", "{1} left"): it never takes a list or a path as its value
@@ -264,10 +271,17 @@ internal class PoPattern(val english: String, val translated: String) {
         // (the separator is looked for in the whole text: "Controller {1}" would take "› Where…" as its value)
         if (short && Catalogue.LIST_SEP.containsMatchIn(text) && !Catalogue.LIST_SEP.containsMatchIn(english)) return null
         val m = regex.matchEntire(text) ?: return null
-        return order.withIndex().associate { (i, n) -> n to m.groupValues[i + 1] }
+        val out = order.withIndex().associate { (i, n) -> n to m.groupValues[i + 1] }
+        if (numericOnly && out.values.any { !NUMBER.matches(it) }) return null
+        return out
     }
 
-    companion object { val WORD = Regex("[\\p{L}\\p{N}]+") }
+    companion object {
+        val WORD = Regex("[\\p{L}\\p{N}]+")
+        /** The only words a connector-only pattern may hold ([numericOnly]). */
+        private val CONNECTOR_WORDS = setOf("to", "of")
+        private val NUMBER = Regex("\\d{1,4}")
+    }
 }
 
 /** A language's translations, ready to look up: exact texts, patterns (indexed by a word), a cache of finished texts. */
@@ -307,9 +321,11 @@ class Catalogue(val lang: String, entries: List<PoEntry>) {
         anyText.sortByDescending { it.literal }
     }
 
-    fun translate(text: String): String {
-        // 1.5-beta4 (D#128 P4): names joined ("Ctrl+C", "Home + Options") are never a word of their own
-        if (text.isEmpty() || L10n.isKept(text) || L10n.isNameCombo(text)) return text
+    fun translate(text: String, allowKept: Boolean = false): String {
+        // 1.5-beta4 (D#128 P4): names joined ("Ctrl+C", "Home + Options") are never a word of their own.
+        // allowKept: a kept name drawn as an ordinary UI word ("Back" on the page's Back pill) is looked up as usual;
+        // only a drawing path that says so may pass it (L10n.tUi), never a name badge or a key cap.
+        if (text.isEmpty() || (!allowKept && L10n.isKept(text)) || L10n.isNameCombo(text)) return text
         exact[text]?.let { return it }
         synchronized(cache) { cache[text] }?.let { return it }
         val r = pattern(text, 0) ?: list(text) ?: recased(text, 0) ?: text
@@ -533,6 +549,9 @@ object L10n {
 
     /** [text] in the language picked; English: [text] itself. */
     fun t(text: String): String = cat?.translate(text) ?: text
+    /** [text] like [t], but a kept name drawn as an ordinary UI word ("Back" on the page's Back pill, its content
+     *  description) is looked up like any text when an entry exists. A name badge or a key cap keeps [t]'s behaviour. */
+    fun tUi(text: String): String = cat?.translate(text, allowKept = true) ?: text
     /** [resId] (an R.string) in the language picked: the resource's English source looked up and translated. */
     fun t(resId: Int): String = L10nRes.englishByResId[resId]?.let { t(it) } ?: ""
     /** 1.5.1 (D#128): TalkBack's words joined by ", " piece by piece ([Catalogue.spoken]); English: [text] itself. */
@@ -552,7 +571,7 @@ object L10n {
      * app really shows.
      */
     val WORDS: Set<String> = setOf("full", "charging", "resting", "empty", "low", "half", "good", "docked", "twice", "inverted",
-        "double-tap", "triple-tap", "free", "idle", "none")
+        "double-tap", "triple-tap", "free", "idle", "none", "next", "send", "search", "done")
     /** A translator's note for a [WORDS] entry. */
     const val WORDS_NOTE = "a lower-case word the app puts into a longer text or a list (“100 % · full”); translate it as it reads there"
     /**

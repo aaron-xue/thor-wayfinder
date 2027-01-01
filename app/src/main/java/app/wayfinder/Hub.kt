@@ -1036,7 +1036,11 @@ internal fun SettingCard(
     dim: Boolean = false,
     body: (@Composable () -> Unit)? = null,
 ) {
-    val (short, more) = remember(explanation) { Say.split(explanation) }
+    // Look up the WHOLE explanation before splitting: the catalogue holds whole sentences, so cutting the English into
+    // first sentence + rest first leaves fragments no entry matches (the card stayed English). A translated sentence is
+    // shown as one line — Chinese has no English ". " cut to make, and its sentences are shorter to begin with.
+    val whole = app.wayfinder.ui.tr(explanation, app.wayfinder.ui.LocalWordSense.current)
+    val (short, more) = remember(explanation, whole) { if (whole != explanation) whole to null else Say.split(explanation) }
     SettingCard(title, short = short, more = more, checked = checked, onChecked = onChecked, focusId = focusId, confirmOff = confirmOff,
         help = help, dim = dim, body = body)
 }

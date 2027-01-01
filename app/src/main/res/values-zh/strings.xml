@@ -3704,4 +3704,316 @@
     <string name="wf_opens_1_on_the_screen_with_the_controller" formatted="false">在有控制器的屏幕上打开 {1}。</string>
     <string name="wf_1_saved" formatted="false">已保存 {1} 组</string>
     <string name="wf_also">另外</string>
+    <string name="wf_everywhere">所有位置</string>
+    <string name="wf_nowhere">不使用</string>
+    <string name="wf_rapid">连发</string>
+    <string name="wf_twice_2nd">双击：第二功能</string>
+    <string name="wf_hold_2nd">长按：第二功能</string>
+    <string name="wf_only_while_1_has_the_controller" formatted="false">仅在 {1} 持有控制器时</string>
+    <string name="wf_auto_rotate">自动旋转</string>
+    <string name="wf_v_shape">V 形</string>
+    <string name="wf_all_or_nothing">全有或全无</string>
+    <string name="wf_wayfinder_s">Wayfinder 的</string>
+    <string name="wf_press_one_to_change_or_remove_it_a_game_s_own_buttons_1_in_that" formatted="false">按一个进行更改或移除。游戏自己的按键：在该游戏中按 {1}，或 {2}。</string>
+    <string name="wf_press_one_to_change_or_remove_it_a_game_s_own_buttons_1_then_the" formatted="false">按一个进行更改或移除。游戏自己的按键：{1}，然后选择游戏。</string>
+    <string name="wf_1_more_time_since_the_last_line">（自上一行以来又有 1 次）</string>
+    <string name="wf_charging_3">（充电中）</string>
+    <string name="wf_read" formatted="false">（读取：{1}）</string>
+    <string name="wf_more_times_since_the_last_line" formatted="false">（自上一行以来又有 {1} 次）</string>
+    <string name="wf_making_the_controllers_again_2">正在重建控制器…</string>
+    <string name="wf_now_docked_a_connected_controller_plays_as_the_tho">现在：接底座时，连接的控制器充当 Thor 的控制器。</string>
+    <string name="wf_back_3"> 返回</string>
+    <string name="wf_help"> 帮助</string>
+    <string name="wf_closes" formatted="false"> · {1} 关闭</string>
+    <string name="wf_a_game_that_ignores_wayfinder_s_copy_of_the_contro" formatted="false">完全忽略 Wayfinder 控制器副本的游戏：{1} → 关闭（模拟器则关整个模拟器）。</string>
+    <string name="wf_a_game_that_ignores_it_gets_home_2">忽略该键的游戏会收到主页键</string>
+    <string name="wf_a_new_version_shows_as_update_available_next_to_re">有新版本时会在 Ready 旁显示“有可用更新”。</string>
+    <string name="wf_a_part_still_wrong" formatted="false">仍有部件不对：{1}。</string>
+    <string name="wf_a_tap_goes_to_the_game_emulators_menu_for_your_com" formatted="false">轻按给到游戏（模拟器菜单）；{1} 呼出组合键{2}。</string>
+    <string name="wf_another_controller_pair_it_in_bluetooth_settings_i" formatted="false">其他控制器：在蓝牙设置中配对。它会显示在 {1}。</string>
+    <string name="wf_back_2">返回</string>
+    <string name="wf_back_to" formatted="false">返回 {1}</string>
+    <string name="wf_battery_3" formatted="false">电池 {1}</string>
+    <string name="wf_battery_4" formatted="false">电池 · {1}</string>
+    <string name="wf_bottom_screen_the_top_app">底部屏幕：顶部应用。</string>
+    <string name="wf_built_in">内置屏幕</string>
+    <string name="wf_by_default_the_thor_is_player_1_and_a_friend_s_con">默认 Thor 是玩家 1，朋友的控制器是玩家 2</string>
+    <string name="wf_calibrated">已校准。</string>
+    <string name="wf_changes_2" formatted="false">更改 · {1}  ›</string>
+    <string name="wf_charger_connected_after_the_lid_closed_ignored_mag" formatted="false">合盖后 {1} 才接通充电器：已忽略（磁吸充电线）</string>
+    <string name="wf_charger_unplugged_and_the_lid_stays_closed_it_coun">充电器已拔出且合盖保持：计为已合盖</string>
+    <string name="wf_charger_unplugged_the_lid_counts_again">充电器已拔出：重新按合盖判断</string>
+    <string name="wf_combos_2" formatted="false">组合键：{1}</string>
+    <string name="wf_couldn_t_start_the_audio_effect" formatted="false">无法启动音效：{1}</string>
+    <string name="wf_device_rom_android" formatted="false">设备：{1}，ROM {2}，Android {3}</string>
+    <string name="wf_direct_power_didn_t_turn_on_root_bridge_nothing_he">直连供电未能开启（root 桥接问题？）：拔出前不限制</string>
+    <string name="wf_direct_power_given_back_plugged_battery_game" formatted="false">已交还直连供电：{1}，插入状态 {2}，电量 {3}%，游戏 {4}</string>
+    <string name="wf_direct_power_on_battery_level" formatted="false">直连供电已开启：{1}，电量 {2}%，阈值 {3}</string>
+    <string name="wf_direct_power_turned_off_by_hand_standing_down_unti">已手动关闭直连供电：拔出前保持待命</string>
+    <string name="wf_display" formatted="false">屏幕 {1}</string>
+    <string name="wf_docked_2">已接底座</string>
+    <string name="wf_everything_wayfinder_does_with_the_controller_is_o" formatted="false">Wayfinder 对控制器的所有操作都是 {1} 或 {2} 加一个按键。</string>
+    <string name="wf_fan_3" formatted="false">风扇：{1}</string>
+    <string name="wf_for_safety_only_its_game_controls_are_taken_and_an" formatted="false">为安全起见，只导入其游戏按键：{1} 和 {2}，以及 {3} 项控制器设置。</string>
+    <string name="wf_frame_rate_2" formatted="false">帧率 {1}</string>
+    <string name="wf_free_2">可用</string>
+    <string name="wf_game_controls_are_off_your_choice" formatted="false">游戏按键已关闭：你的选择（{1}）</string>
+    <string name="wf_home">主页</string>
+    <string name="wf_how_it_follows_you_touch_where_you_send_it_always" formatted="false">跟随方式（触摸、发送位置、常驻顶部）：{1}。</string>
+    <string name="wf_if_a_game_ever_acts_strangely_to_turn_game_control" formatted="false">如果某个游戏表现异常，用 {1} 关闭游戏按键。</string>
+    <string name="wf_imported_from" formatted="false">导入自 {1}。</string>
+    <string name="wf_in_wayfinder_games_each_app_s_screen_buttons_perfo" formatted="false">在 Wayfinder 里：游戏（每个应用的屏幕、按键、性能）、{1}、睡眠、扬声器调校、摇杆灯。</string>
+    <string name="wf_its_face_buttons_then_follow_the_thor_s" formatted="false">它的正面按键跟随 Thor（{1}）。</string>
+    <string name="wf_its_own_for" formatted="false">自己的一套，用于 {1}</string>
+    <string name="wf_its_page_face_buttons_set_up_its_buttons_test_it" formatted="false">它的页面：{1}（正面按键、设置按键、测试）。</string>
+    <string name="wf_just" formatted="false">仅 {1}</string>
+    <string name="wf_lid_closed_after_the_charger_connected_ignored_mag" formatted="false">接通充电器后 {1} 才合盖：已忽略（磁吸充电线）</string>
+    <string name="wf_lid_closed_after_the_charger_connected_more_than_i" formatted="false">接通充电器后 {1} 才合盖：超过 {2}，按合盖计算</string>
+    <string name="wf_lines_oldest_first_2">日志（从旧到新）：</string>
+    <string name="wf_magnetic_charging_cable_off_the_lid_counts_as_its">磁吸充电线已断开：按传感器读数判断合盖</string>
+    <string name="wf_magnetic_charging_cable_on_the_lid_counts_again_wh">磁吸充电线已接通：拔出后重新按合盖判断</string>
+    <string name="wf_memory_last_read" formatted="false">内存上次读取：{1}</string>
+    <string name="wf_no_need_to_learn_them_and_they_appear_on_the_scree" formatted="false">无需记忆：{1}，它们会出现在你正在用的屏幕上。松开即隐藏。现在试试。</string>
+    <string name="wf_nothing_scrolls_now_and_change_the_page" formatted="false">现在没有可滚动内容。{1} 和 {2} 切换页面。</string>
+    <string name="wf_off_goes_home" formatted="false">关闭：{1} 回到主页</string>
+    <string name="wf_on_the_top_screen_your_combos_fills_the_bottom_on">在顶部屏幕时，“你的组合键”占据底部；在底部屏幕时，顶部留给你的游戏。</string>
+    <string name="wf_pair_any_bluetooth_or_usb_controller_the_usual_way">像平常一样配对蓝牙或 USB 控制器即可。Wayfinder 会完成设置：相同的组合键、自己的正面按键。</string>
+    <string name="wf_performance_2" formatted="false">性能：{1}</string>
+    <string name="wf_pressed_gets" formatted="false">已按 {1}：{2} 将收到 {3}</string>
+    <string name="wf_replay_this_tour_from" formatted="false">在 {1} 可重新播放本教程。</string>
+    <string name="wf_screen_2">第二屏幕</string>
+    <string name="wf_since_the_last_line" formatted="false">自上一行以来：{1}</string>
+    <string name="wf_started_with_the_lid_closed_on_the_charger_ignored">插着充电器合盖启动：已忽略（磁吸充电线）</string>
+    <string name="wf_testing" formatted="false">正在测试 {1}</string>
+    <string name="wf_that_s_it_the_panel_is_on_the_bottom_screen_the_ay" formatted="false">就是这样。面板在底部屏幕。再按 AYN 键（或 {1}）关闭；然后继续。</string>
+    <string name="wf_that_s_it_the_panel_is_open_on_this_screen_the_ayn" formatted="false">就是这样。面板已在当前屏幕打开。再按 AYN 键（或 {1}）关闭；然后继续。</string>
+    <string name="wf_the_keyboard_shows_what_each_button_does_its_key_o" formatted="false">键盘会显示每个按键的作用：按 {1} 键，或点击左摇杆。</string>
+    <string name="wf_unplugged_after_a_hand_change_nothing_held">手动更改后已拔出：不再限制</string>
+    <string name="wf_use_the_app_s_own_settings_fan_and_refresh_rate_he">请使用该应用自己的设置；这里的风扇和刷新率仍然有效。</string>
+    <string name="wf_usual_2" formatted="false">常规：{1}（{2}）。</string>
+    <string name="wf_wayfinder_does_a_lot_you_can_keep_it_to_the_screen" formatted="false">Wayfinder 功能很多：你也可以只用换屏功能。随时可在 {1} 更改，不会丢失任何东西。</string>
+    <string name="wf_wayfinder_stops_direct_power_given_back">Wayfinder 退出：已交还直连供电</string>
+    <string name="wf_wayfinder_stops_direct_power_given_back_once_its_w">Wayfinder 退出：写入完成后交还直连供电</string>
+    <string name="wf_wayfinder_another_app_ayn_s_own_bottom_off_a_brigh" formatted="false">Wayfinder、其他应用、AYN 自身的底部熄屏、亮度为 0、有无触摸。“{1}”在屏幕熄灭时同样有效。</string>
+    <string name="wf_when_this_is_set" formatted="false">设置后，{1}</string>
+    <string name="wf_where_wayfinder_opens_3" formatted="false">Wayfinder 打开在哪块屏幕：{1}。</string>
+    <string name="wf_while_has_the_controller" formatted="false">当 {1} 持有控制器时</string>
+    <string name="wf_your_own_mix_see" formatted="false">自定义组合：见 {1}。</string>
+    <string name="wf_arrow_keys_2">方向键</string>
+    <string name="wf_as_usual_2">照常</string>
+    <string name="wf_battery_of" formatted="false">电池 {1}/{2}</string>
+    <string name="wf_bottom_2">底部</string>
+    <string name="wf_bottom_off_2">底部熄屏</string>
+    <string name="wf_bottom_stays_on_2">底部常亮</string>
+    <string name="wf_combo" formatted="false">组合键 {1}</string>
+    <string name="wf_curve" formatted="false">曲线：{1}</string>
+    <string name="wf_deadzone_2" formatted="false">死区 {1}%</string>
+    <string name="wf_docked_plays_as_it" formatted="false">底座模式：{1} 充当其控制器</string>
+    <string name="wf_double">双击</string>
+    <string name="wf_headphone_eq" formatted="false">耳机 EQ：{1}</string>
+    <string name="wf_held_sideways_2">侧向握持</string>
+    <string name="wf_hold_5">长按</string>
+    <string name="wf_in_wayfinder_s_or_turn_bifrost_off" formatted="false">在 Wayfinder 的 {1} 中，或关闭 BiFrost。</string>
+    <string name="wf_its_own_buttons_2">它自己的按键</string>
+    <string name="wf_keep_it_as_it_is_2">保持不变</string>
+    <string name="wf_left_right_2" formatted="false">左 {1}%，右 {2}%</string>
+    <string name="wf_like_the" formatted="false">与{1}相同</string>
+    <string name="wf_no_combo_yet">尚无组合键</string>
+    <string name="wf_off_or_move_wayfinder_s_home_combos_to_another_but" formatted="false">关闭它，或把 Wayfinder 的主页组合键移到其他按键（{1}）。</string>
+    <string name="wf_opens">打开</string>
+    <string name="wf_page_of" formatted="false">第 {1} / {2} 页</string>
+    <string name="wf_plain_buttons_2">普通按键</string>
+    <string name="wf_pressing_the_touchpad_does_what_you_set_it_to_2">按下触摸板执行你设置的功能</string>
+    <string name="wf_pressing_the_touchpad_stays_its_back_3">按下触摸板仍是它的返回键</string>
+    <string name="wf_right_stick_3">右摇杆</string>
+    <string name="wf_same_as_a_tap_2">与轻按相同</string>
+    <string name="wf_skip_2" formatted="false">跳过 {1}</string>
+    <string name="wf_speaker_fix_2">扬声器修复</string>
+    <string name="wf_starting_2">正在启动…</string>
+    <string name="wf_tap_2">轻按</string>
+    <string name="wf_top_2">顶部</string>
+    <string name="wf_volume_boost_2" formatted="false">音量增强：{1}</string>
+    <string name="wf_what_s_behind">透出背景</string>
+    <string name="wf_widener_effect" formatted="false">声场加宽音效：{1}</string>
+    <string name="wf_widener_install" formatted="false">声场加宽安装：{1}</string>
+    <string name="wf_game_2" formatted="false">{1}（{2}，游戏）</string>
+    <string name="wf_home_app" formatted="false">{1}（{2}，桌面应用）</string>
+    <string name="wf_back_4" formatted="false">{1} 返回</string>
+    <string name="wf_back_to_the_game" formatted="false">{1} 返回游戏</string>
+    <string name="wf_below" formatted="false">{1} 放下方</string>
+    <string name="wf_cancel_2" formatted="false">{1} 取消</string>
+    <string name="wf_cancels_a_move_changes_the_size" formatted="false">{1} 取消移动，{2} 调整大小。</string>
+    <string name="wf_choose_2" formatted="false">{1} 选择</string>
+    <string name="wf_choose_move" formatted="false">{1} 选择 · ◀▶ 移动</string>
+    <string name="wf_close_2" formatted="false">{1} 关闭</string>
+    <string name="wf_directions_2" formatted="false">{1} 方向</string>
+    <string name="wf_done_3" formatted="false">{1} 完成</string>
+    <string name="wf_feel" formatted="false">{1} 手感</string>
+    <string name="wf_for_your_combos" formatted="false">{1} 呼出组合键{2}。</string>
+    <string name="wf_goes_back_2" formatted="false">{1} 返回。</string>
+    <string name="wf_gone" formatted="false">{1} 已消失</string>
+    <string name="wf_help_2" formatted="false">{1} 帮助</string>
+    <string name="wf_manages_the_cpu" formatted="false">{1} 正在接管 CPU</string>
+    <string name="wf_of_on" formatted="false">已开启 {1}/{2}</string>
+    <string name="wf_on_top" formatted="false">{1} 放上方</string>
+    <string name="wf_open_3" formatted="false">{1} 打开</string>
+    <string name="wf_open_the_list" formatted="false">{1} 打开列表</string>
+    <string name="wf_or_stops_it" formatted="false">{1} 或 {2} 停止</string>
+    <string name="wf_or_change_it" formatted="false">{1} 或 ▶：更改</string>
+    <string name="wf_plays_as_the_thor_s_controller_3" formatted="false">{1} 充当 Thor 的控制器</string>
+    <string name="wf_ran_out_a_home_within_ms_only_cancels" formatted="false">{1} 已超时：{2} 毫秒内的主页键只会取消</string>
+    <string name="wf_screen_3" formatted="false">{1} 屏幕</string>
+    <string name="wf_to_shape_the_curve_with_the_d_pad" formatted="false">{1} 用十字键调整曲线</string>
+    <string name="wf_turned_off" formatted="false">已关闭 {1}</string>
+    <string name="wf_twice_closes_all_goes_home_goes_back" formatted="false">{1} 双击全部关闭，{2} 回主页，{3} 返回</string>
+    <string name="wf_hot_3" formatted="false">{1} · 过热</string>
+    <string name="wf_warm_3" formatted="false">{1} · 偏热</string>
+    <string name="wf_controllers_2" formatted="false">{1} · {2} 个控制器</string>
+    <string name="wf_or_turn_bifrost_off" formatted="false">{1}，或关闭 BiFrost。</string>
+    <string name="wf_read_2" formatted="false">{1}，读取于 {2}（{3}）</string>
+    <string name="wf_nothing_to_reset" formatted="false">{1}：没有可重置的内容</string>
+    <string name="wf_the_combos_appear" formatted="false">{1}：显示组合键</string>
+    <string name="wf_your_combos_2" formatted="false">{1}：你的组合键</string>
+    <string name="wf_usual_performance_and_fan_or_turn_odintools_app_ov">使用“常规”性能与风扇，或关闭 OdinTools 的应用覆盖设置。</string>
+    <string name="wf_its_face_pick_is_gone">（其正面布局已失效）</string>
+    <string name="wf_a_pinned_page_opens_offline_once_it_has_loaded_her"> 固定页面在此加载一次后即可离线打开。</string>
+    <string name="wf_press_here_once_you_ve_read_this_2"> 看完后按这里。</string>
+    <string name="wf_set_a_combo_in" formatted="false"> 在 {1} 中设置组合键。</string>
+    <string name="wf_game_controls_are_off_in_plain_buttons_now" formatted="false">。{1} 的游戏按键已关闭：现为普通按键</string>
+    <string name="wf_macros_stay_off_until_you_turn_them_on">。宏保持关闭，直到你手动开启</string>
+    <string name="wf_recordings_where_you_choose_below_both_where_your">。录屏保存在下面选择的目录，相册应用也能看到。截图会捕捉全部内容 </string>
+    <string name="wf_a_backup_restores_everything_only_here_with_this_i">备份只能在这台 Thor、这套 Wayfinder 安装上完整恢复。若 Wayfinder 被卸载或其 </string>
+    <string name="wf_ayn_or_any_other_company_named_in_it_ayn_thor_and">或其中提到的其他公司。AYN、Thor 和 Odin 是 AYN 的商标；其他名称是其所有者的商标，</string>
+    <string name="wf_ayn_s_light_settings_follow_ours" formatted="false">AYN 灯效跟随我们的设置：{1}{2}</string>
+    <string name="wf_ayn_s_light_settings_not_back_yet_kept_for_the_nex">AYN 灯效设置尚未恢复：留待下次</string>
+    <string name="wf_ayn_s_system_loses_parts_of_some_controllers_turn" formatted="false">AYN 系统会丢失部分控制器的功能。开启 {1}：由 Wayfinder 直接读取控制器。</string>
+    <string name="wf_android_refuses_recents_while_it_thinks_the_thor_s">当 Android 认为 Thor 的首次设置未完成时会拒绝最近任务：恢复出厂设置可以 </string>
+    <string name="wf_choose_a_word_too_put_it_in" formatted="false">选择候选词（也可按 {1}） · {2}：上屏</string>
+    <string name="wf_choose_a_word_put_it_in" formatted="false">选择候选词 · {1}：上屏</string>
+    <string name="wf_every_app_one_app_one_game_in_that_game" formatted="false">所有应用：{1}；单个应用：{2}；单个游戏：在该游戏中，</string>
+    <string name="wf_first_game_showing_the_game_controls_tip" formatted="false">第一个游戏（{1}）：显示游戏按键提示</string>
+    <string name="wf_game_controls_couldn_t_start_your_controller_works" formatted="false">游戏按键无法启动（{1}）：控制器照常工作。稍后重试 </string>
+    <string name="wf_game_controls_off_held_back_on" formatted="false">游戏按键已关闭（按住 {1}）。重新开启：</string>
+    <string name="wf_game_on_screen_do_not_disturb_on">游戏在前台：已开启勿扰</string>
+    <string name="wf_gyro_needs_game_controls_on_here_or" formatted="false">陀螺仪需要此处开启游戏按键：{1}，或 </string>
+    <string name="wf_it_brings_back_everything_combos_app_and_game_cont">它会恢复全部：组合键、应用与游戏按键、</string>
+    <string name="wf_it_comes_from_another_thor_or_an_earlier_install_o">它来自另一台 Thor、更早的 Wayfinder 安装，或被修改过。只有创建该备份的 </string>
+    <string name="wf_keyboard_mouse_and_the_bottom_screen_s_actions_say">键盘与鼠标和底部屏幕的动作会说明为何不可用，快捷面板会将其变暗。拔掉电视后它们会按你的设置恢复。</string>
+    <string name="wf_nothing_of_its_own_to" formatted="false">没有专属的{1}：</string>
+    <string name="wf_off_the_buttons_still_work_opens_or_closes" formatted="false">关闭：按键仍有效。{1} 打开，{2} 或 {3} 关闭，</string>
+    <string name="wf_once_a_day_wayfinder_asks_github_for_the_latest_ve">Wayfinder 每天向 GitHub 查询一次最新版本号。不发送任何你的信息。</string>
+    <string name="wf_press_two_buttons_together_for_something_else" formatted="false">同时按两个键执行其他功能（{1} + {2} → </string>
+    <string name="wf_some_games_only_listen_to_player_1_wayfinder_s_sta" formatted="false">有些游戏只认玩家 1：Wayfinder 主页的状态行会显示 Thor 何时不是。把 {1} 设为“不使用”再改回，</string>
+    <string name="wf_some_games_refuse_to_run_beside_an_accessibility_a">有些游戏拒绝与无障碍应用同跑。关闭 Wayfinder：用上方“无障碍服务”旁的“关闭”，</string>
+    <string name="wf_typing_on_the_pick_a_key" formatted="false">在{1}上打字 · {2}：选择按键 · </string>
+    <string name="wf_while_game_controls_run_games_usually_list_only_wa" formatted="false">游戏按键运行时，游戏通常只列出 Wayfinder 的控制器副本，而非 AYN 的。要区分两者，开启 {1}：</string>
+    <string name="wf_a_dualsense">DualSense</string>
+    <string name="wf_a_playstation_controller">PlayStation 手柄</string>
+    <string name="wf_a_combo_or_a_quick_panel_shortcut_to_turn_it_back">组合键或快捷面板快捷方式。要重新开启，打开 Wayfinder：按一下即可。</string>
+    <string name="wf_a_right_joy_con">右侧 Joy-Con</string>
+    <string name="wf_an_xbox_controller">Xbox 手柄</string>
+    <string name="wf_and_every_game_uses_it_one_game_differently_game_c">，所有游戏都使用它。单个游戏可不同：在游戏按键中设置该摇杆。</string>
+    <string name="wf_and_settings_keep_a_fresh_backup_and_set_those_up">和设置。请保留新备份，重装后再重新设置。</string>
+    <string name="wf_aurora_2">极光</string>
+    <string name="wf_chroma">色键</string>
+    <string name="wf_content">内容</string>
+    <string name="wf_data_is_cleared_or_on_another_thor_a_backup_still">数据被清除（或在另一台 Thor 上），备份仍可恢复游戏按键，但不会恢复组合键 </string>
+    <string name="wf_done_4">完成</string>
+    <string name="wf_every_game_2">所有游戏</string>
+    <string name="wf_goes_with_it_2">跟随应用</string>
+    <string name="wf_hold_for" formatted="false">按住 {1} 保持 {2}</string>
+    <string name="wf_its_place_is_kept_until_the_game_closes">其位置保留到该游戏关闭</string>
+    <string name="wf_its_place_is_not_kept">其位置不保留</string>
+    <string name="wf_keep_on_2">保持常亮</string>
+    <string name="wf_leave_it_that_way_the_warning_at_the_top_of_this_l">保持原样。列表顶部的警告一键修复（仅在该原因存在时显示）。</string>
+    <string name="wf_left_stick_4">左摇杆</string>
+    <string name="wf_low_battery_alert_over_the_lights_back">低电量警告结束：灯光恢复</string>
+    <string name="wf_low_battery_the_rings_blink_red">低电量：灯环闪红</string>
+    <string name="wf_next_3">下一项</string>
+    <string name="wf_no_root">无 root</string>
+    <string name="wf_no_stick_light_nodes_effects_off">无摇杆灯节点：效果关闭</string>
+    <string name="wf_or_put_the_thor_first" formatted="false">或把 Thor 排到第一位：{1}。</string>
+    <string name="wf_plain_3">纯色</string>
+    <string name="wf_precise_centre_2">精确居中</string>
+    <string name="wf_restore_2">恢复</string>
+    <string name="wf_restored_ayn_lights">已恢复 AYN 灯效</string>
+    <string name="wf_restored_the_system_s_lights">已恢复系统灯效</string>
+    <string name="wf_ring">灯环</string>
+    <string name="wf_rings_follow_the_screens" formatted="false">灯环跟随屏幕：{1}%</string>
+    <string name="wf_search_2">搜索</string>
+    <string name="wf_send">发送</string>
+    <string name="wf_shown_even_what_apps_hide_from_them_passwords_bank">内容，包括应用隐藏的（密码、银行类）。</string>
+    <string name="wf_stopped">已停止</string>
+    <string name="wf_that_made_a_backup_can_restore_all_of_it">Wayfinder 才能完整恢复它。</string>
+    <string name="wf_the_controller_is_back_with_the_game_2" formatted="false">控制器已回到游戏（{1}）</string>
+    <string name="wf_the_deck_holds_the_controller">键盘与鼠标持有控制器</string>
+    <string name="wf_the_quick_panel_keyboard_lights_sound_and_sleep_se">快捷面板、键盘、灯光、声音和睡眠设置。</string>
+    <string name="wf_their_owners_used_only_to_describe_compatibility">仅用于说明兼容性。</string>
+    <string name="wf_your_controllers_settings_and_their_own_controls">你各控制器的设置与专属按键、</string>
+    <string name="wf_on_the_thor_2" formatted="false">{1}（在 Thor 上）</string>
+    <string name="wf_those_two_then_reach_the_game_ms_late" formatted="false">{1}）。这两个键会延迟 {2} 毫秒传给游戏。</string>
+    <string name="wf_on_the_thor_3" formatted="false">{1}{2}（在 Thor 上）</string>
+    <string name="wf_keys_a_trackpad_and_the_game_s_guide_on_the_other_screen_1" formatted="false">键盘、触控板和另一块屏幕上的游戏指南（{1}）</string>
+    <string name="wf_no_combo">未设组合键</string>
+    <string name="wf_combos_home_back_and_the_ayn_button">组合键 · Home、Back 和 AYN 键</string>
+    <string name="wf_take_the_tour_how_to_use_wayfinder">开始导览 · Wayfinder 使用说明</string>
+    <string name="wf_with_plain">搭配 Plain</string>
+    <string name="wf_turn_the_bottom_screen_off_on">关闭 / 开启底部屏幕</string>
+    <string name="wf_app_pairs_two_apps_one_press">应用配对 · 一次按下打开两个应用</string>
+    <string name="wf_test_it_stick_drift_deadzone">测试它 · 摇杆漂移 · 死区</string>
+    <string name="wf_connected_controllers_joy_con_bluetooth_usb_their_pages">已连接控制器（Joy-Con、蓝牙、USB）· 各自页面</string>
+    <string name="wf_the_thor_s_controller">Thor 的控制器</string>
+    <string name="wf_who_is_player_1">谁是玩家 1</string>
+    <string name="wf_add_a_combo_two_button_combos_held_or_double_pressed">添加组合键 · 长按或双击两个按键</string>
+    <string name="wf_sleep_standby_wi_fi_bluetooth_off_lid_battery_drain">休眠与待机：关闭 Wi-Fi / 蓝牙、合盖、电池耗电</string>
+    <string name="wf_music_and_videos">音乐和视频</string>
+    <string name="wf_frame_rate_details_media">帧率、详情、媒体</string>
+    <string name="wf_pages_widgets_show_me_how">页面、小组件、“带我看看”</string>
+    <string name="wf_the_keyboard_on_the_bottom_screen">位于底部屏幕的键盘</string>
+    <string name="wf_swipe_typing">滑动输入</string>
+    <string name="wf_glass_plain_black_keys">玻璃、扁平、黑色按键</string>
+    <string name="wf_the_keyboards_own_colours">键盘自己的颜色</string>
+    <string name="wf_see_the_game_through_the_keys">透过按键看到游戏</string>
+    <string name="wf_the_trackpad">触控板</string>
+    <string name="wf_your_own_buttons_snippets_key_combos">你自己的按键（片段、快捷键组合）</string>
+    <string name="wf_hide_pads_and_trackpad_modes">隐藏手柄和触控板模式</string>
+    <string name="wf_eq">均衡</string>
+    <string name="wf_per_output">按输出区分</string>
+    <string name="wf_louder_than_the_maximum">超过最大音量</string>
+    <string name="wf_stick_lights_turned_off_in_features">摇杆灯 · 在“功能”中已关闭</string>
+    <string name="wf_light_dark_black_your_colours">浅色、深色、黑色、你的颜色</string>
+    <string name="wf_your_colours_colour_codes">你的颜色、颜色代码</string>
+    <string name="wf_blue_violet_ember_forest_ocean">蓝、紫、余烬、森林、海洋</string>
+    <string name="wf_glass_or_plain">玻璃或扁平</string>
+    <string name="wf_high_contrast_comes_with_plain">高对比度随 Plain（扁平）提供</string>
+    <string name="wf_coloured_one_colour_your_own">彩色、单色、自定义</string>
+    <string name="wf_what_s_behind_or_aurora">身后内容或极光</string>
+    <string name="wf_transparency_blur">透明度、模糊</string>
+    <string name="wf_which_screen_wayfinder_opens_on">Wayfinder 打开在哪块屏幕上</string>
+    <string name="wf_hints_pop_ups_turn_them_off">提示与弹窗 · 将其关闭</string>
+    <string name="wf_smaller_off_corner">更小、关闭、角落</string>
+    <string name="wf_features_make_wayfinder_simpler_lite">功能 · 让 Wayfinder 更简洁（精简模式）</string>
+    <string name="wf_turn_wayfinder_off_or_on">关闭或开启 Wayfinder</string>
+    <string name="wf_once_a_day">每天一次</string>
+    <string name="wf_cookies"> · Cookie</string>
+    <string name="wf_pinned_pages">置顶页面</string>
+    <string name="wf_and_restore_your_settings">并恢复你的设置</string>
+    <string name="wf_android_won_t_put_it_to_sleep_keep_wayfinder_running">阻止 Android 使其休眠 · 保持 Wayfinder 运行</string>
+    <string name="wf_moving_apps_brightness_sleep_2">移动应用、亮度、休眠</string>
+    <string name="wf_1_2_change_the_brightness" formatted="false">{1} / {2} 可调节亮度。</string>
+    <string name="wf_both_screens_keeps_the_difference_between_them_1_2_change_both_s" formatted="false">“双屏”会保持两块屏幕之间的差异。{1} / {2} 可同时调节两块屏幕。</string>
+    <string name="wf_both_screens_keeps_the_difference_between_them_1_makes_both_scre" formatted="false">“双屏”会保持两块屏幕之间的差异。{1} 让两块屏幕更亮。</string>
+    <string name="wf_both_screens_keeps_the_difference_between_them_1_makes_both_scre_2" formatted="false">“双屏”会保持两块屏幕之间的差异。{1} 让两块屏幕更暗。</string>
+    <string name="wf_game_settings_2">游戏设置  ›</string>
+    <string name="wf_off_docked_or_not_the_player_order_below_stays_now_docked_a_conn">关闭：无论是否使用底座，下方的玩家顺序保持不变。现在：接底座时，连接的控制器充当 Thor 的控制器。</string>
+    <string name="wf_on_docked_to_a_screen_the_controller_you_connect_plays_as_the_th_3" formatted="false">开启后：对接到屏幕时，你连接的控制器会作为 Thor 的控制器使用，即玩家 1。其正面按键跟随 Thor 的样式（{1}）。它会沿用 Thor 的名称，且 Thor 的控制器会关闭。为 Thor 配置好的模拟器会以它的身份游玩。其 Home 键按 Thor 的 Home 工作。拔下屏幕或控制器离开时，Thor 会拿回自己的控制器。现在：接底座时，连接的控制器充当 Thor 的控制器。</string>
+    <string name="wf_on_docked_to_a_screen_the_controller_you_connect_plays_as_the_th_4" formatted="false">开启后：对接到屏幕时，你连接的控制器会作为 Thor 的控制器使用，即玩家 1。其正面按键跟随 Thor 的样式（{1}）。它会沿用 Thor 的名称，且 Thor 的控制器会关闭。为 Thor 配置好的模拟器会以它的身份游玩。其 Home 键按 Thor 的 Home（{2}：游戏控制）工作。拔下屏幕或控制器离开时，Thor 会拿回自己的控制器。</string>
+    <string name="wf_on_docked_to_a_screen_the_controller_you_connect_plays_as_the_th_5" formatted="false">开启后：对接到屏幕时，你连接的控制器会作为 Thor 的控制器使用，即玩家 1。其正面按键跟随 Thor 的样式（{1}）。它会沿用 Thor 的名称，且 Thor 的控制器会关闭。为 Thor 配置好的模拟器会以它的身份游玩。其 Home 键按 Thor 的 Home（{2}：游戏控制）工作。拔下屏幕或控制器离开时，Thor 会拿回自己的控制器。现在：接底座时，连接的控制器充当 Thor 的控制器。</string>
+    <string name="wf_which_controls_2">哪套控制  ›</string>
+    <string name="wf_1_game_controls_the_game_s_own_buttons_rapid_fire_macros_gyro" formatted="false">{1}：游戏控制：游戏自己的按键、连发、宏、陀螺仪</string>
+    <string name="wf_1_keyboard_mouse_on_the_other_screen" formatted="false">{1}：键盘与鼠标，在另一块屏幕上</string>
+    <string name="wf_1_screenshot" formatted="false">{1}：截图</string>
+    <string name="wf_1_close_background_apps" formatted="false">{1}：关闭后台应用</string>
+    <string name="wf_1_recent_apps_browse_with_the_d_pad_or_2_3_4_opens_5_closes" formatted="false">{1}：最近应用（用方向键或 {2} / {3} 浏览，{4} 打开，{5} 关闭）</string>
+    <string name="wf_hold_1_2_or_3_the_combos_you_can_press_show_after_a_moment" formatted="false">按住 {1}、{2} 或 {3}：可用的组合键会在片刻后显示</string>
 </resources>

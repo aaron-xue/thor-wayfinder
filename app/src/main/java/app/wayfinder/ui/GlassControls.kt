@@ -343,11 +343,11 @@ fun BackPill(onClick: () -> Unit, modifier: Modifier = Modifier, label: String? 
     val g = LocalGlass.current
     CompositionLocalProvider(LocalEntryFocus provides null) {
         FocusableGlass(onClick = onClick, radius = Radii.Row, focusRequester = focusRequester,
-            modifier = modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = tr(contentDescription) } else Modifier)) {
+            modifier = modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = trUi(contentDescription) } else Modifier)) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = g.accent, modifier = Modifier.size(20.dp))
-                if (label != null) Text(label, color = g.textPrimary, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                if (label != null) Text(trUi(label), color = g.textPrimary, style = MaterialTheme.typography.labelLarge, maxLines = 1)
                 KeyHint(ThorButton.B)
             }
         }
