@@ -4016,4 +4016,8 @@
     <string name="wf_1_close_background_apps" formatted="false">{1}：关闭后台应用</string>
     <string name="wf_1_recent_apps_browse_with_the_d_pad_or_2_3_4_opens_5_closes" formatted="false">{1}：最近应用（用方向键或 {2} / {3} 浏览，{4} 打开，{5} 关闭）</string>
     <string name="wf_hold_1_2_or_3_the_combos_you_can_press_show_after_a_moment" formatted="false">按住 {1}、{2} 或 {3}：可用的组合键会在片刻后显示</string>
+    <string name="wf_wayfinder_s_its_taps_hold_and_combos_a_short_back_or_back_with_a" formatted="false">Wayfinder 的（其点按、按住与组合键）：短按 Back，或按住 Back 同时按另一个键，仍会到达 {1}</string>
+    <string name="wf_automatic_reopens">自动（重新打开）</string>
+    <string name="wf_automatic_keeps_running">自动（保持运行）</string>
+    <string name="wf_it_keeps_running_automatic_firefox_based_browsers_reopen">它继续运行（自动：基于 Firefox 的浏览器会重新打开）</string>
 </resources>

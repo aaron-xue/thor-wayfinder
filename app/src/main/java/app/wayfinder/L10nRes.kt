@@ -4045,6 +4045,10 @@ object L10nRes {
             Entry("{1}: Close background apps", R.string.wf_1_close_background_apps),
             Entry("{1}: Recent apps (browse with the D-pad or {2} / {3}, {4} opens, {5} closes)", R.string.wf_1_recent_apps_browse_with_the_d_pad_or_2_3_4_opens_5_closes),
             Entry("Hold {1}, {2} or {3}: the combos you can press show after a moment", R.string.wf_hold_1_2_or_3_the_combos_you_can_press_show_after_a_moment),
+            Entry("Wayfinder's (its taps, hold and combos): a short Back, or Back with another button held, still reaches {1}", R.string.wf_wayfinder_s_its_taps_hold_and_combos_a_short_back_or_back_with_a),
+            Entry("Automatic (reopens)", R.string.wf_automatic_reopens),
+            Entry("Automatic (keeps running)", R.string.wf_automatic_keeps_running),
+            Entry("It keeps running (automatic: Firefox-based browsers reopen)", R.string.wf_it_keeps_running_automatic_firefox_based_browsers_reopen),
     )
 
 

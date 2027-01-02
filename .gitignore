@@ -9,7 +9,6 @@ captures/
 *.apk
 *.aab
 *.jks
-*.keystore
 output.json
 app/release/
 dist/
@@ -18,7 +17,6 @@ hs_err_pid*
 replay_pid*
 *.p12
 *.pfx
-release.properties
 .kotlin/
 *.hprof
 Thumbs.db
@@ -32,7 +30,5 @@ app/src/debug/
 .vscode/
 *.pem
 *.key
-keystore.properties
-signing.properties
 .env
 *.idsig

@@ -1,4 +1,3 @@
-import java.io.File
 import java.util.Properties
 
 plugins {
@@ -6,13 +5,12 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Release signing: read from ~/.wayfinder/release.properties, never from
-// the repo — storeFile, storePassword, keyAlias, keyPassword. Made by tools/make_release_key.ps1.
-// Missing → the release APK comes out unsigned.
-val releaseKey = Properties().apply {
-    // WAYFINDER_KEY_DIR: another folder (a test key, a CI secret mount)
-    val dir = System.getenv("WAYFINDER_KEY_DIR")?.let { File(it) } ?: File(System.getProperty("user.home"), ".wayfinder")
-    val f = File(dir, "release.properties")
+// Signing, mirroring winlator: a fixed debug.keystore lives in the repo, and the
+// release keystore is described by keystore.properties (storeFile, storePassword,
+// keyAlias, keyPassword), which is itself git-ignored. If that file is missing the
+// release APK still builds, just unsigned.
+val keystoreProperties = Properties().apply {
+    val f = file("keystore.properties")
     if (f.isFile) f.inputStream().use { load(it) }
 }
 
@@ -32,11 +30,17 @@ android {
     }
 
     signingConfigs {
-        if (releaseKey.getProperty("storeFile") != null) create("release") {
-            storeFile = file(releaseKey.getProperty("storeFile"))
-            storePassword = releaseKey.getProperty("storePassword")
-            keyAlias = releaseKey.getProperty("keyAlias")
-            keyPassword = releaseKey.getProperty("keyPassword")
+        getByName("debug") {
+            storeFile = file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+        if (keystoreProperties.getProperty("storeFile") != null) create("release") {
+            storeFile = file(keystoreProperties.getProperty("storeFile"))
+            storePassword = keystoreProperties.getProperty("storePassword")
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
         }
     }
 
@@ -54,6 +58,7 @@ android {
             )
         }
         debug {
+            signingConfig = signingConfigs.getByName("debug")
             // `-Pminify`: a debug build shrunk like the release (to measure / test it on the Thor)
             isMinifyEnabled = providers.gradleProperty("minify").isPresent
             proguardFiles(
